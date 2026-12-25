@@ -20,7 +20,7 @@ jobs:
         run: |
           git config user.name "rauladper-oss"
           git config user.email "rauladper@users.noreply.github.com"
-          git add rutas.json tools/coords.json
+          git add rutas.json tools/coords.json tools/osm.json
           git diff --cached --quiet || git commit -m "Rutas alternativas (automático)"
           git pull --rebase -q || true
           git push
