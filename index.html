@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Colegios y mayores Rioja Baja</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1f3a"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Centros Rioja Baja">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--mut:#4a4a4a;--bg:#f2f4f6;--line:#d6dbe0;--red:#c62828;--amb:#f2a516;--grn:#2e7d32;--blu:#1a5c8a;--gry:#78909c;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#app.notabs{padding-bottom:24px}
+.hdr{background:var(--red);color:#fff;padding:12px 16px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+.hdr.blu{background:var(--blu)}.hdr.ink{background:var(--ink)}
+.hdr .back{display:inline-flex;align-items:center;min-height:40px;font-weight:700;font-size:17px;background:none;border:0;color:#fff;padding:0;cursor:pointer}
+.hdr h1{margin:0;font-size:25px;line-height:1.15;font-weight:800}
+.hdr .sub{font-size:15px;opacity:.95}
+.home-h{display:flex;align-items:center;gap:14px}
+.home-h .esc{background:#fff;border-radius:12px;padding:6px 8px;display:flex;flex:none}.home-h .esc img{width:44px;height:83px;object-fit:contain}
+.home-h h1{font-size:31px;line-height:1.05}
+.pad{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sbar{display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 1px 3px rgba(0,0,0,.12);align-items:center}
+.sbar svg{margin-left:8px;flex:none}
+.sbar input{flex:1;min-width:0;min-height:52px;font-size:19px;border:0;outline:none;background:transparent}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:17px;padding:0 16px;cursor:pointer;text-align:center}
+.btn.blu{background:var(--blu);border-color:var(--blu);color:#fff}.btn.grn{background:var(--grn);border-color:var(--grn);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.out-blu{border-color:var(--blu);color:var(--blu)}
+.btn.big{min-height:72px;font-size:21px}.btn.sm{min-height:44px;font-size:15px;padding:0 12px}
+.btn[disabled]{opacity:.5}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lbl{font-size:14px;font-weight:700;color:var(--mut)}
+.h2{font-size:18px;font-weight:800;margin:4px 0 0}
+.tile{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:14px;padding:10px 12px 12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tile b{font-size:17px;line-height:1.1}.tile .s{font-size:13px;color:var(--mut);margin-top:-3px}
+.rbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#e6e9ec}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:20px;padding:7px 12px;font-size:15px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.dot{width:10px;height:10px;border-radius:5px;display:inline-block;flex:none}
+.ent{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:12px 14px;min-height:66px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ent .bar{width:16px;align-self:stretch;border-radius:5px;flex:none}
+.ent b{font-size:17px;display:block;line-height:1.2}.ent span.s{font-size:14px;color:var(--mut)}
+.zh{font-size:15px;font-weight:800;margin:8px 0 -4px;color:var(--mut)}
+.risk{color:#fff;border-radius:12px;padding:12px 16px}.risk b{font-size:20px;display:block}
+.c-ROJO{background:var(--red)}.c-ÁMBAR{background:var(--amb);color:var(--ink)}.c-VERDE{background:var(--grn)}.c-SIN{background:var(--gry)}
+details.card summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+details.card summary::after{content:"▾";font-size:18px;color:var(--mut)}details.card[open] summary::after{content:"▴"}
+details.card summary::-webkit-details-marker{display:none}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin:4px 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:3px 8px;color:#fff;flex:none;height:fit-content}
+.mat{display:flex;flex-direction:column;gap:8px}.mat .ln{display:flex;gap:10px;align-items:flex-start}.mat .ln ul{margin:0;padding-left:18px}
+.onu{display:flex;flex-wrap:wrap;gap:6px}.onu a{border:2px solid #f57c00;background:#fff3e0;border-radius:8px;padding:5px 10px;font-weight:800;font-size:14px}.onu a small{display:block;font-weight:500;font-size:12px}
+.warn{background:#fff8e8;border:2px solid var(--amb);border-radius:12px;padding:12px 14px}
+.alert{background:#fdeceb;border:2px solid var(--red);border-radius:12px;padding:12px 14px}
+.ok{background:#e8f3e9;border-radius:12px;padding:12px 14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:20;padding:6px 4px calc(10px + env(safe-area-inset-bottom))}
+.tabs nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:56px;color:var(--mut);font-size:12.5px;font-weight:600;border-radius:10px}
+.tabs a.on{color:var(--red);background:#fdeceb;font-weight:800}
+.prog{display:grid;gap:4px}.prog span{height:8px;border-radius:4px;background:#d6dbe0}
+.band{font-size:13.5px;font-weight:800;color:var(--mut);background:#e3ecf0;border-radius:8px;padding:6px 10px;width:fit-content}
+.it{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.it.si{border-color:var(--grn)}.it.no{border-color:var(--red)}.it.na{border-color:var(--gry)}
+.it .t{font-weight:800;font-size:18px;line-height:1.3}.it .r{font-size:14px;color:var(--mut)}
+.seg button{min-height:56px;border-radius:10px;font-size:17px;font-weight:800;cursor:pointer;background:#fff}
+.seg .s-si{border:2px solid var(--grn);color:var(--grn)}.seg .s-no{border:2px solid var(--red);color:var(--red)}.seg .s-na{border:2px solid var(--gry);color:var(--ink)}
+.seg .s-si[aria-pressed=true]{background:var(--grn);color:#fff}.seg .s-no[aria-pressed=true]{background:var(--red);color:#fff}.seg .s-na[aria-pressed=true]{background:var(--gry);color:#fff}
+.det{display:flex;gap:8px}.det input{flex:1;min-width:0;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:#f6f8fa}
+.cam{display:flex;align-items:center;justify-content:center;width:56px;min-height:50px;border-radius:10px;background:var(--blu);cursor:pointer;flex:none}
+.ph{display:flex;flex-wrap:wrap;gap:6px}.ph span{position:relative}.ph img{width:72px;height:72px;object-fit:cover;border-radius:8px;display:block}
+.ph button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-weight:800;cursor:pointer}
+.fld label{display:block;font-size:14px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;border:1px solid #9aa5ae;border-radius:10px;padding:8px 12px;font-size:17px;background:#fff}
+.fld textarea{min-height:96px}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.num div{border-radius:12px;padding:12px 4px}.num b{font-size:32px;display:block;line-height:1.1}
+.est{font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.est.p{background:var(--amb)}.est.v{background:var(--grn);color:#fff}.est.r{background:var(--red);color:#fff}
+.muted{color:var(--mut);font-size:15px}
+.cq svg{width:100%;height:auto;background:#fff;border-radius:10px}
+pre.rp{white-space:pre-wrap;font:14px/1.45 Inter,sans-serif;background:#f6f8fa;padding:10px;border-radius:8px;max-height:60vh;overflow:auto;margin:8px 0 0}
+.vis{position:fixed;inset:0;z-index:50;background:#111;color:#fff;display:flex;flex-direction:column}
+.vis header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));gap:8px}
+.vis .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#222}.vis .sc img{display:block;margin:0 auto;max-width:none}
+.vis footer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+.vis button{min-height:52px;font-weight:800;font-size:17px;border:0;border-radius:8px;background:#3a3a3a;color:#fff}
+.foot{font-size:12.5px;color:var(--mut);text-align:center;padding:16px}
+.sr{position:absolute;left:-9999px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-weight:700}
+.ztabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg,#f1f3f5);padding:4px 0 6px}.ztab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border-radius:12px;border:3px solid var(--c);background:#fff;color:#1a1a1a;text-decoration:none;font-size:17px;font-weight:800}.ztab b{font-size:24px;color:var(--c)}.ztab.on{background:var(--c);color:var(--t)}.ztab.on b{color:var(--t)}
+
+/* Identidad: franja del escudo; inicio en azul institucional, resto híbrido */
+.hdr,.hdr.blu,.hdr.ink{background:#0b1f3a;position:relative;padding-bottom:18px}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#c62828 0 50%,#f5c518 50% 100%)}
+.tabs{background:#0b1f3a;border-color:#0b1f3a}.tabs a{color:#b9c6d8}.tabs a.on{background:#1d3a66;color:#f5c518}
+.btn.blu{background:#c62828;border-color:#c62828}
+body.th-azul,body.th-azul #app{background:#0b1f3a;color:#f2f5f9}
+body.th-azul .hdr{border-bottom:1px solid #24406b}
+body.th-azul .sbar,body.th-azul .tile,body.th-azul .ent,body.th-azul .card,body.th-azul .chip{background:#13294b;box-shadow:none;border:1px solid #24406b;color:#f2f5f9}
+body.th-azul .sbar input{color:#fff}body.th-azul .sbar input::placeholder{color:#8fa3bd}body.th-azul .sbar svg{stroke:#a9b8cc}
+body.th-azul .btn{background:#13294b;border-color:#3a5a88;color:#fff}body.th-azul .btn.blu{background:#c62828;border-color:#c62828}
+body.th-azul .alert{background:#3a1519;border-color:#e05555;color:#f2f5f9}body.th-azul .alert b{color:#ff8a80!important}
+body.th-azul .rbar{background:#24406b}body.th-azul .lbl,body.th-azul .muted,body.th-azul .foot,body.th-azul .tile .s,body.th-azul .ent span.s,body.th-azul .zh{color:#a9b8cc}
+body.th-azul a[href="#/mis"][style*="1a5c8a"]{color:#7fb3ee!important}
+body.th-azul .tile svg{stroke:#f5c518}body.th-azul .btn[href^="tel"]{color:#ff8a80!important;border-color:#e05555!important}
+
+/* Inicio (diseño nuevo) */
+body.th-azul #app{background:transparent}
+body.th-azul{background:radial-gradient(120% 60% at 100% 0%,rgba(198,40,40,.33),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(30,90,170,.33),transparent 60%),#081a31;background-attachment:fixed}
+.hm{padding:calc(14px + env(safe-area-inset-top)) 16px 170px;display:flex;flex-direction:column;color:#f2f5f9}
+.htop{display:flex;align-items:center;gap:12px}.htop img{width:34px;height:64px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(245,197,24,.5))}
+.htop .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#f5c518;text-transform:uppercase}
+.htop h1{margin:2px 0 0;font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.hstripe{height:3px;margin:10px 0 0;border-radius:2px;background:linear-gradient(90deg,#c62828 0 50%,#f5c518 50% 100%)}
+.hseg{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:4px}
+.hseg button{height:44px;border:0;background:transparent;font-weight:700;font-size:16px;color:#9fb0c7;border-radius:10px;cursor:pointer}
+.hseg button.on{background:#fff;color:#0b1f3a;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hsr{margin-top:12px;display:flex;align-items:center;gap:8px;min-height:58px;border-radius:16px;background:#fff;color:#0b1f3a;padding:0 8px 0 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hsr input{flex:1;min-width:0;border:0;outline:none;font-size:16.5px;background:transparent;color:#0b1f3a;min-height:52px}.hsr input::placeholder{color:#6b7a8f}
+.hsr button{background:#c62828;color:#fff;border:0;border-radius:11px;height:44px;padding:0 14px;font-weight:800;font-size:15px;cursor:pointer}
+#sres{margin-top:12px}.hmut{color:#9fb0c7}
+.hsh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.hsh>b{font-size:18px;font-weight:800}.hsh span{font-size:13px;color:#9fb0c7}.hsh .ra{color:#ff8a80}
+.hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ht{position:relative;overflow:hidden;border-radius:18px;padding:12px 12px 11px;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;
+ background:linear-gradient(165deg,#16325c 0%,#0f2547 100%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.25)}
+.ht:active{transform:scale(.98)}.ht.big{min-height:122px}
+.ht .map{position:absolute;right:-18px;top:-12px;width:120px;height:120px;opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.ht.big .map{width:150px;height:150px;opacity:.35}
+.ht .tt{position:relative;display:flex;flex-direction:column;gap:2px}.ht .tt b{font-size:20px;font-weight:900;letter-spacing:-.01em;line-height:1.1}.ht.big .tt b{font-size:24px}
+.ht .tt .s{font-size:12.5px;color:#9fb0c7}
+.ht .bt{position:relative;display:flex;justify-content:space-between;align-items:center}
+.ht .n{font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:4px}.ht .n small{font-size:13px;font-weight:600;color:#9fb0c7}
+.ht .pill{display:inline-flex;align-items:center;gap:3px;background:#c62828;color:#fff;font-weight:800;font-size:12.5px;border-radius:20px;padding:3px 8px 3px 6px}
+.hfoot{margin-top:18px;text-align:center;font-size:12px;color:#6f84a0}
+.hbot{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(8,26,49,0),#081a31 26%);padding-top:22px;max-width:720px;margin:0 auto}
+.hw{text-align:center;font-size:12.5px;color:#9fb0c7;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.hw.pend b{color:#ff8a80}.hw .dt{width:8px;height:8px;border-radius:4px;display:inline-block}
+.hw .lk{color:#7fb3ee;font-weight:700;background:none;border:0;padding:4px 0;font-size:12.5px;cursor:pointer}
+.dock{margin-top:4px;display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center;padding:8px;border-radius:22px;background:rgba(10,24,46,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.dock a{height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;background:rgba(255,255,255,.07);position:relative;color:#fff}
+.dock .bd{min-width:22px;height:22px;border-radius:11px;background:#e53935;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #0a182e;padding:0 5px}
+.dock .bd[hidden]{display:none}
+.dock a.sos{background:#c62828;flex-direction:column;gap:0;font-size:11px;box-shadow:0 4px 14px rgba(198,40,40,.55)}
+body.th-azul #sres .ent{background:#13294b;border:1px solid #24406b;color:#f2f5f9;box-shadow:none}
+
+/* Volver: siempre a la vista */
+.bk{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;background:#0b1f3a;color:#fff;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+.bk .bp{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 12px;border-radius:12px;background:#fff;color:#0b1f3a;font-weight:800;font-size:18px;flex:none}
+.bk:active .bp{background:#f5c518}
+.bk .bd2{font-size:15px;font-weight:600;color:#c9d4e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hdr.cb{padding-top:4px}
+.ztabs{top:calc(64px + env(safe-area-inset-top))}
+/* Guía rápida */
+.dock{grid-template-columns:1.25fr 1fr 64px}
+.gdr{background:#f5c518;color:#121212;font-weight:800;font-size:14px;border-radius:8px;padding:6px 10px;text-align:center}
+.gbt{background:#0b1f3a;border-color:#0b1f3a;color:#fff}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gt{background:var(--c);color:#fff;border-radius:16px;padding:16px 12px;min-height:158px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.gt svg{margin-bottom:auto}.gt b{font-size:20px;line-height:1.1;font-weight:800}.gt span{font-size:14px}
+.gc{display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}.gc .gi{background:var(--c);color:#fff;width:68px;display:flex;align-items:center;justify-content:center;flex:none}.gc>div:last-child{padding:10px 12px}.gc b{font-size:18px}.gc li b{font-size:inherit}.gc ul,.gb ul{margin:4px 0 0;padding-left:18px}
+.gb{background:#fff;border-radius:14px;overflow:hidden;border:3px solid var(--c)}.gb .gh{background:var(--c);color:#fff;display:flex;gap:12px;align-items:center;padding:12px}.gb .gh svg{flex:none}.gb .gh b{display:block;font-size:21px;line-height:1.1}.gb>ul{padding:8px 12px 10px 30px;margin:0;font-size:18px}
+.gseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gseg button{min-height:56px;border-radius:12px;border:2px solid #0b1f3a;background:#fff;font-weight:800;font-size:17px}.gseg button[aria-pressed=true]{background:#0b1f3a;color:#fff}
+.gs{background:#c62828;color:#fff;border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:128px}.gs.v{background:#7a5200}.gs b{font-size:17px;line-height:1.2}
+.gf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gf label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:15px;font-weight:700}.gf input,.gf select{min-height:56px;width:100%;border:2px solid #9aa5ae;border-radius:10px;padding:0 10px;font-size:19px;background:#fff}
+.gres{background:#0b1f3a;color:#fff;border-radius:14px;padding:16px;text-align:center}.gres>b{display:block;font-size:36px;line-height:1.1}.gres span{font-size:17px}.gres .ma{color:#f5c518}
+.wind .wt{font-size:17px;display:block;margin-bottom:6px}.wtop{display:flex;gap:14px;align-items:center}.wtop>svg{flex:0 0 120px}.wtop>div{display:flex;flex-direction:column;font-size:16px;line-height:1.35}.wv{font-size:30px;line-height:1.1}.wal{color:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;font-weight:700;font-size:15px}.wpx{display:flex;gap:6px;margin-top:8px}.wpx span{flex:1;background:#eef2f7;border-radius:10px;padding:6px 4px;text-align:center;font-size:13px}.wpx b{display:block;font-size:18px}.wpx i{font-style:normal;font-weight:800}.wrot{transition:transform .25s linear;transform-origin:0 0}.wapx{margin:8px 0 0;font-size:16px;background:#eef2f7;border-radius:10px;padding:8px 10px}.wrel{margin:6px 0 0;font-size:16px;text-align:center}.wrel:empty{display:none}.wgb{width:100%;margin-top:8px}.wft{font-size:13px;margin:8px 0 0}
+.mapw{position:relative;height:calc(100vh - 290px);min-height:420px}#lmap{position:absolute;inset:0;background:#dde3ea}.mpan{position:absolute;top:8px;left:8px;z-index:500;background:rgba(255,255,255,.9);border-radius:10px;padding:4px 7px;box-shadow:0 1px 6px rgba(0,0,0,.25);max-width:170px}.mpt{display:flex;gap:6px;align-items:center}.mpt svg{width:44px;height:44px;flex:0 0 44px}.mpt>div{display:flex;flex-direction:column;font-size:11px;line-height:1.25}.mpt>div>b{font-size:16px}.mpan small{display:block;font-size:9.5px;color:#55657a;margin-top:2px}.mley{position:absolute;left:10px;bottom:58px;z-index:500;background:rgba(255,255,255,.92);border-radius:10px;padding:6px 8px;font-size:12px;display:flex;flex-direction:column;gap:2px}.mley i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;opacity:.75;vertical-align:middle}.mley i.dsh{background:none;border-top:2px dashed #0b1f3a;height:0;opacity:1}.mbtn{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;display:flex;gap:8px}.mbtn .btn{flex:1;margin:0;background:#fff}.mbtn .btn.on{background:#f5c518}.mhl{background:rgba(11,31,58,.85);color:#fff;border-radius:6px;font-size:11px;font-weight:700;text-align:center;line-height:18px}.mprod{font-size:12px;color:#0b1f3a;border-bottom:1px solid #d5dce6;padding-bottom:5px;margin-bottom:2px}.mprod small{display:block;font-size:11px;color:#55657a;margin-top:2px;line-height:1.3}.mprod label{display:flex;flex-direction:column;gap:3px;font-size:12px}.mprod select{width:100%;font-size:14px;font-weight:700;padding:5px 6px;border-radius:8px;border:1.5px solid #0b1f3a;background:#fff;color:#0b1f3a}.mhl.g{background:#2e7d32}.mzon{position:absolute;left:10px;right:10px;bottom:58px;z-index:500;background:rgba(255,255,255,.95);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;font-size:13px}#mzr{display:flex;flex-direction:column;gap:4px}#mzr div{display:flex;align-items:center;gap:6px;justify-content:space-between}.mzon b{flex:1}.mzon button{width:30px;height:30px;border-radius:8px;border:1.5px solid #0b1f3a;background:#fff;font-size:18px;font-weight:800;line-height:1}.mzon span{min-width:48px;text-align:center;font-weight:700}.mhl.b{background:#c62828}.mnota{font-size:12px;padding:6px 14px}
+.mseg{display:flex;gap:6px;padding:8px 10px;background:#fff}.mseg button{flex:1;padding:10px 6px;border-radius:10px;border:2px solid #0b1f3a;background:#fff;font-weight:800;font-size:15px;color:#0b1f3a}.mseg button.on{background:#0b1f3a;color:#f5c518}.zline{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #0b1f3a;border-radius:14px;padding:10px 12px;text-decoration:none;color:#0b1f3a;margin:0 0 12px}.zline span{display:flex;flex-direction:column;gap:2px}.zline span i{display:block;width:12px;height:10px;border-radius:3px}.zline div{flex:1;display:flex;flex-direction:column}.zline b{font-size:16px}.zline small{font-size:13px;color:#55657a}.zline em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
+
+/* Centros educativos */
+.zr{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px;margin-top:10px;font-size:15px;font-weight:700;color:#c9d4e3}.zr .hseg{margin:0}
+.dock{grid-template-columns:1.25fr 1fr 64px}.kd button.on{background:#f5c518}.gt{min-height:128px}.src a{display:block;color:#1a5c8a;font-weight:700;margin:6px 0;text-decoration:underline}.calc label{display:block;font-weight:700;margin-bottom:12px}.calc input{width:100%;accent-color:#c62828;height:44px}.calc output{float:right;font-size:22px;font-weight:800}.na2{text-align:right;font-size:13px;color:#4a4a4a;flex:none}.na2 b{font-size:20px;color:inherit}
+body.th-azul .na2{color:#a9b8cc}body.th-azul .na2 b{color:#fff}.kn>div{display:flex;align-items:center;gap:14px}.kn b{font-size:44px;line-height:1;font-weight:800}
+.gb>ul{font-size:17px}.htop .k{text-transform:none;letter-spacing:0;font-size:14px}.hsh{flex-wrap:wrap;gap:2px 10px}:focus-visible{outline:3px solid #f5c518;outline-offset:2px}
+@media(max-width:360px){.btn{font-size:15px;padding:0 8px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div>
+<div class="tabs" id="tabs" hidden><nav id="tabnav"></nav></div>
+<script>
+const LOGO = "data:image/webp;base64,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";
+// Centros educativos · fuente: Gobierno de La Rioja, «Centros educativos por localidades», curso 2026/27
+// tipo: I = primer ciclo 0-3 · P = infantil y primaria · M = desde infantil hasta ESO o más · S = instituto o FP
+const PARK = {
+  arnedo:{n:"Arnedo",q:"Parque de bomberos CEIS Arnedo",id:"ChIJI_xGM9OVWg0Rbn3MBTEbIJw",z:"baja"},
+  calahorra:{n:"Calahorra",q:"Parque de bomberos CEIS Calahorra",id:"ChIJHw8v7wWTWg0RsgrvLgnB8MI",z:"baja"},
+};
+const ZS = {
+  AA:["Arnedo","Ciudad"],AB:["Quel y Cidacos","Herce · Préjano · Arnedillo"],AC:["Cervera y Linares","Igea · Aguilar · Cornago"],
+  CA:["Calahorra","Ciudad"],CB:["Alfaro","Ciudad"],CC:["Aldeanueva y Rincón","de Ebro y de Soto"],CD:["Autol y Pradejón","Cidacos bajo"],CE:["Ausejo y Ocón","Alcanadre · El Villar · Tudelilla"]
+};
+const ZP = {AA:"arnedo",AB:"arnedo",AC:"arnedo",CA:"calahorra",CB:"calahorra",CC:"calahorra",CD:"calahorra",CE:"calahorra"};
+// zona | tipo | nombre | localidad | dirección | teléfono | alumnos
+const RAW = `
+AA|I|E.I.P.C. Nuestra Señora de Vico|Arnedo|Orenzana, s/n|941380502|151
+AA|P|CEIP Antonio Delgado Calvete|Arnedo|Avenida Deportiva, 21|941381356|415
+AA|P|CEIP La Estación|Arnedo|Avenida Reyes Católicos, 8|941385048|437
+AA|M|Sagrado Corazón de Jesús|Arnedo|Avda. Reyes Católicos, 47|941380226|540
+AA|S|IES Celso Díaz|Arnedo|Avenida Numancia, 5|941383312|601
+AA|S|IES Virgen de Vico|Arnedo|Avenida D. Eliseo Lerena, s/n|941380436|477
+AB|P|CEIP Sáenz de Tejada|Quel|Avenida Ferrocarril, s/n|941392021|136
+AB|P|CRA Alto Cidacos · Arnedillo|Arnedillo|C/ Joaquín Velasco, s/n|941394253|16
+AB|P|CRA Alto Cidacos · Herce|Herce||941407198|10
+AB|P|CRA Alto Cidacos · Préjano|Préjano||941399100|9
+AC|I|E.I.P.C. San Miguel|Cervera del Río Alhama|San Miguel, s/n|941198000|16
+AC|P|CRA Alhama · Cervera|Cervera del Río Alhama|San Miguel, s/n|941198156|85
+AC|S|Sección IES Cervera|Cervera del Río Alhama|San Miguel, s/n|941198748|122
+AC|P|CRA Alhama · Aguilar|Aguilar del Río Alhama||941197121|26
+AC|P|CRA Alhama · Valverde|Valverde||941198967|19
+AC|P|CRA Valle del Linares · Igea|Igea|C/ Mayor, 201|941194014|35
+AC|P|CRA Valle del Linares · Rincón de Olivedo|Rincón de Olivedo||941175674|38
+AC|P|CRA Valle del Linares · Grávalos|Grávalos||941398151|11
+AC|P|CRA Valle del Linares · Cornago|Cornago||941196150|7
+CA|I|E.I.P.C. Nuestra Señora del Carmen|Calahorra|General Gallarza, 26|941131085|139
+CA|I|E.I.P.C. Santos Mártires|Calahorra|Plaza Maestro Arroyo, s/n|941105050|118
+CA|P|CEIP Ángel Oliván|Calahorra|Plaza Eras, s/n|941132189|181
+CA|P|CEIP Aurelio Prudencio|Calahorra|Carretera Murillo|941133752|400
+CA|P|CEIP Quintiliano|Calahorra|Antonio Machado, 1|941133111|351
+CA|M|La Milagrosa|Calahorra|Avda. de Numancia, 35|941132901|193
+CA|M|San Agustín|Calahorra|Avda. de la Estación, 9|941132258|665
+CA|M|San Andrés|Calahorra|San Andrés, 55|941145411|200
+CA|M|Santa Teresa|Calahorra|Mediavilla, 2|941145310|818
+CA|S|IES Marco Fabio Quintiliano|Calahorra|Basconia, s/n|941130350|649
+CA|S|IES Valle del Cidacos|Calahorra|Basconia, s/n|941131487|1241
+CA|S|CPCFP La Planilla|Calahorra|Avda. de los Ángeles, s/n|941131643|210
+CB|I|E.I.P.C. La Florida|Alfaro|La Estrella, 3|941182765|69
+CB|P|CEIP Obispo Ezequiel Moreno|Alfaro|Paseo de la Florida, 27|941180089|459
+CB|M|Amor Misericordioso|Alfaro|C/ Mayor, 19|941180004|411
+CB|M|La Salle-El Pilar|Alfaro|Plaza Bretón, 1||340
+CB|S|IES Gonzalo de Berceo|Alfaro|Paseo de la Florida, 25|941180039|895
+CC|I|E.I.P.C. Primeros Pasos|Aldeanueva de Ebro|Díaz de Rada, 2|669919524|26
+CC|P|CEIP Miguel Ángel Sáinz|Aldeanueva de Ebro|Presidente Adolfo Suárez, 8|941163056|216
+CC|S|Sección IES Aldeanueva|Aldeanueva de Ebro|Presidente Adolfo Suárez, 8|941163232|55
+CC|I|E.I.P.C. Príncipe Felipe|Rincón de Soto|Avenida Río Alfaro, 1|941160220|61
+CC|P|CEIP Entresotos|Rincón de Soto|Avenida de La Rioja, 83|941160181|319
+CC|S|Sección IES Rincón de Soto|Rincón de Soto|Avenida de Aldeanueva, 2|941160300|82
+CD|I|E.I.P.C. Dino|Autol|Paseo del Cidacos, s/n|941390196|38
+CD|M|CEO Villa de Autol|Autol|Donantes de Sangre, 2|941390118|721
+CD|I|E.I.P.C. La Alegría|Pradejón|Vadillos, 13|941150001|45
+CD|P|CEIP José Ortega Valderrama|Pradejón|La Fuente, 23|941150159|314
+CD|S|Sección IES Pradejón|Pradejón|La Fuente, 23|941150566|92
+CE|I|E.I.P.C. Pelusín|Ausejo|Posadas, 4|941430029|8
+CE|P|CRA Vista la Hez · Ausejo|Ausejo|C/ Camino Cementerio, 2|941430042|69
+CE|I|E.I.P.C. Daniel Alonso|Alcanadre|Parque Virgen de Aradón, 1|941165004|5
+CE|P|CRA Vista la Hez · Alcanadre|Alcanadre|C/ Profesor Regadera, 1|941165214|24
+CE|P|CRA Vista la Hez · El Villar|El Villar de Arnedo|C/ Santo Cristo, s/n|941159130|43
+CE|P|CRA Vista la Hez · Tudelilla|Tudelilla|C/ Riachuelo, 39|941152063|21
+CE|I|E.I.P.C. Coletitas y Cuquim|Galilea|||11
+CE|P|CRA Vista la Hez · Galilea|Galilea||941480001|33
+CE|P|CRA Vista la Hez · Corera|Corera|C/ Mayor, 18|941438273|14`;
+const TIPO = {I:"Escuela infantil 0-3",P:"Infantil y primaria",M:"Colegio concertado o de varias etapas",S:"Instituto o FP"};
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const mapsR = (p, dest, nav) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(p.q) + (p.id ? "&origin_place_id=" + p.id : "") + "&destination=" + encodeURIComponent(dest) + "&travelmode=driving" + (nav ? "&dir_action=navigate" : "");
+const D = RAW.trim().split("\n").map(l => {
+  const [zone, t, name, loc, dir, tel, al] = l.split("|"), n = +al, park = ZP[zone], P = PARK[park];
+  // criterio propio: 0-3 no salen solos · hasta 12 años o más de 500 personas, evacuación asistida · resto, autónoma
+  const sem = t === "I" ? "ROJO" : (t !== "S" || n > 500) ? "ÁMBAR" : "VERDE";
+  const other = Object.keys(PARK).find(k => k !== park && PARK[k].z === P.z);
+  const dest = [name.replace(/ · .*/, "").replace("E.I.P.C.", "Escuela infantil").replace(" (privado)", ""), dir, loc, "La Rioja"].filter(Boolean).join(", ");
+  return {id:"c-" + slug(name + " " + loc), name, t, sem, n, loc, dir, zone, muni:park, tel, group:TIPO[t],
+    addr:dir ? dir + " · " + loc : loc + " · sin calle en la guía oficial",
+    routes:[park, other].map(k => ({label:"desde " + PARK[k].n, nav:mapsR(PARK[k], dest, 1), alt:mapsR(PARK[k], dest, 0)})),
+    map:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dest)};
+});
+D.forEach(d => d.vec = d.dir ? D.filter(x => x !== d && x.loc === d.loc && x.dir === d.dir) : []);
+
+const META = [["fecha","Fecha de la visita","date"],["dot","Dotación"],["jefe","Jefe de dotación"],["aten","Persona que atiende (dirección o conserjería)"],["c24","Contacto fuera de horario"]];
+const DB26 = "Directriz Básica de Autoprotección 2026";
+const CK = [
+["1. Llegada y accesos",[
+ ["e_acc1","Acceso para la BUP hasta la fachada (vallas, bolardos, coches a la hora de entrada y salida)","Paso libre para el camión, también a las horas de entrada y salida.",1],
+ ["e_acc2","Fachada accesible para la escala en las aulas de planta alta","Zona de apoyo sin árboles, porches, cables ni coches.",1],
+ ["e_acc3","Segundo acceso al recinto por otra calle","Puerta alternativa y quién tiene la llave.",0],
+ ["e_acc4","Apertura fuera de horario: llaves y contacto","Persona localizable con llaves, o caja de llaves.",1],
+ ["e_acc5","Vallas y puertas de patio que se abren desde dentro","Apertura sin llave en horario escolar.",1]],"EXTERIOR"],
+["2. Agua",[
+ ["e_agu1","Hidrante más cercano: dónde está y a cuántos metros","Hidrante localizado y probado.",1],
+ ["e_agu2","Columna seca o toma de fachada","Exigible en uso docente si la altura de evacuación pasa de 24 m (CTE DB-SI 4).",0]],null],
+["3. Edificio por fuera",[
+ ["e_edi1","Número de plantas y edificios, y qué hay en cada uno","Croquis con plantas, aulario, gimnasio y comedor.",1],
+ ["e_edi2","Rejas en ventanas de planta baja o primera","Rejas practicables o localizadas en el plano.",1],
+ ["e_edi3","Material de fachada y cubierta (SATE, panel sándwich, madera)","Tipo de aislamiento anotado.",0],
+ ["e_edi4","Fotovoltaica en cubierta y su corte","Inversores y corte de continua señalizados.",0],
+ ["e_edi5","Aulas prefabricadas o módulos","Situación, ocupación y distancia al edificio.",0],
+ ["e_edi6","Otros edificios pegados o vecinos con riesgo","Colindantes y medianeras anotados.",0]],null],
+["4. Punto de encuentro y zona segura",[
+ ["e_pun1","Punto de encuentro fuera de la zona de trabajo y del paso de camiones","Patio o plaza alejados de la fachada y del acceso.",1],
+ ["e_pun2","Segundo punto de encuentro si el viento lleva el humo al primero","Alternativa decidida de antemano.",1],
+ ["e_pun3","Lugar a cubierto para los pequeños (frío o lluvia)","Local cercano acordado: otro centro, polideportivo o ayuntamiento.",1],
+ ["e_pun4","Por dónde y a quién se entregan los niños a las familias","Lugar separado de la intervención.",0]],null],
+["5. Entrada: control y documentación",[
+ ["e_doc1","Copia de planos y datos para emergencias en la entrada","A la vista en la entrada (" + DB26 + ", 2.3.5).",1],
+ ["e_doc2","Plan de autoprotección o plan de emergencia, con fecha","Revisión al menos cada 5 años (" + DB26 + ", 2.6).",1],
+ ["e_doc3","Quién es el jefe de emergencia y quién le sustituye","Nombre del cargo y teléfono en horario de clase.",1],
+ ["e_doc4","Cómo se hace el recuento y quién lo entrega a bomberos","Lista por aula, incluidos ausentes, comedor y visitas.",1],
+ ["e_doc5","Central de alarma: dónde está y si avisa fuera","Exigible alarma por encima de 1.000 m² construidos (CTE DB-SI 4).",0],
+ ["e_doc6","La alarma de evacuar suena distinta de la de confinar","Dos señales distintas y conocidas por todos.",1]],"INTERIOR"],
+["6. Personas que no salen solas",[
+ ["e_per1","Aulas 0-3 y 3-6: en qué planta están","Lo mejor, planta baja con salida directa al exterior.",1],
+ ["e_per2","Cunas de evacuación o medio para sacar a varios bebés a la vez","Medio previsto y probado; caben por la puerta.",1],
+ ["e_per3","Alumnado con movilidad reducida o apoyo: número y plantas (sin nombres)","Persona asignada a cada uno. No anotar nombres ni diagnósticos.",1],
+ ["e_per4","Zona de refugio o silla de evacuación en plantas altas","Refugio señalizado y comunicado, silla y personal que sabe usarla.",0],
+ ["e_per5","Dormitorio y hora de siesta","Horario y personal presente en ese rato.",0]],null],
+["7. Zonas de más riesgo",[
+ ["e_rie1","Sala de calderas: combustible, depósito y corte","Corte señalizado y accesible desde fuera.",1],
+ ["e_rie2","Cocina y campana: gas, extinción y corte","Corte de gas a mano y limpieza de filtros al día.",1],
+ ["e_rie3","Laboratorio y talleres: productos, botellas, máquinas","Armario ventilado, inventario en la entrada.",1],
+ ["e_rie4","Almacenes, archivo, vestuario de teatro y colchonetas","Puerta cerrada, sin acopio bajo escaleras.",0],
+ ["e_rie5","Cuadro eléctrico y corte de gas general","Localizados y señalizados.",1],
+ ["e_rie6","Patinetes o baterías cargando dentro","Fuera de pasillos y salidas.",0]],null],
+["8. Protección contra incendios",[
+ ["e_pci1","Puertas cortafuegos y escaleras protegidas sin calzos","Cierran solas.",1],
+ ["e_pci2","BIE","Exigibles por encima de 2.000 m² construidos (CTE DB-SI 4).",0],
+ ["e_pci3","Detección automática","En zonas de riesgo alto desde 2.000 m²; en todo el edificio desde 5.000 m² (CTE DB-SI 4).",0],
+ ["e_pci4","Extintores, pulsadores y luces de emergencia revisados","Fecha de la última revisión.",0]],null],
+["9. Evacuación, con la dirección",[
+ ["e_eva1","Salidas abiertas en horario de clase, sin llave","Barra antipánico libre, sin candados ni cadenas.",1],
+ ["e_eva2","Dos salidas alternativas por planta","Recorridos señalizados y despejados.",1],
+ ["e_eva3","Simulacro en el último año: fecha y tiempo","Al menos uno al año (" + DB26 + ", 2.5.2).",1],
+ ["e_eva4","Aulas pensadas para confinarse si el humo viene de fuera","Lado contrario al humo, ventanas cerradas, ventilación parada.",0],
+ ["e_eva5","Horario real: madrugadores, comedor, extraescolares y noche","Horas con gente y con menos personal.",1],
+ ["e_eva6","Uso por otros (adultos, música, deporte, colonias)","Quién está y quién responde.",0]],null]
+];
+// ---- Mayores ---- tipo: R = residencia · D = centro de día · H = hogar o centro de participación activa
+// zona | tipo | nombre | localidad | dirección | teléfono | plazas | de dónde sale el dato de plazas o aviso
+const RAW2 = `
+AA|R|Ciudad de Arnedo|Arnedo|Avda. Polideportivo, 18|941383800|119|
+AA|D|Centro de día de Arnedo|Arnedo|||40|Edificio nuevo, abierto en 2026 junto a la residencia Ciudad de Arnedo.
+AA|H|Centro de participación activa|Arnedo|C/ Doctor Castroviejo, 3|941294715||
+AB|R|Antolín Oñate (DomusVi Quel)|Quel|Ctra. de Arnedo, 33|941403330|39|Plazas de un directorio privado de 2021.
+AC|R|Purísima Concepción|Cervera del Río Alhama|C/ Andrés Martínez, 47|941198039|40|Plazas de un directorio privado de 2021.
+AC|H|Hogar municipal|Cervera del Río Alhama|C/ Escultor Daniel, 4|||
+CA|R|Residencia de Calahorra|Calahorra|Ctra. de Logroño, s/n|941294700|151|Dos páginas oficiales no coinciden: 109 y 151 plazas.
+CA|R|La Concepción|Calahorra|Ctra. de Murillo, 17|941130239|142|Plazas de un directorio privado. La misma congregación figura con otra residencia, Santa Teresa Jornet, sin dirección: preguntar.
+CA|R|Residencia municipal San Lázaro|Calahorra|Avda. de Numancia, 33|941130188|40|Plazas de un directorio privado de 2021. Otra fuente la sitúa en el n.º 37.
+CA|D|Centro de día de Calahorra|Calahorra|||60|Edificio nuevo, abierto en 2026 junto a la residencia, en la zona del hospital.
+CA|H|Centro de participación activa|Calahorra|Avda. de Numancia, 35|||
+CB|R|Ntra. Sra. del Pilar y San Jorge|Alfaro|Paseo de la Florida, 29|941183000|72|Plazas de un directorio privado de 2021.
+CB|D|Centro de día de Alfaro|Alfaro|C/ La Estrella, 26||30|
+CB|D|Centro de día La Florida (Alzheimer)|Alfaro|C/ Felipe IV, 1|941182194||
+CB|H|Centro de participación activa|Alfaro|C/ Burgo Viejo, s/n|941294725||
+CC|H|Centro de participación activa|Rincón de Soto|Avda. de Navarra, 2|||
+CD|R|Nuestra Señora de Yerga|Autol|C/ Doctor Remón, 7|941390043|39|Plazas de un directorio privado de 2021.
+CD|D|Centro de día Cuenca del Cidacos|Autol|Paseo del Cidacos, s/n|||
+CD|H|Centro de participación activa|Autol|Paseo del Cidacos, s/n|941294720||
+CE|H|Hogar municipal de Ocón|Pipaona de Ocón|C/ Frontón, s/n|||`;
+Object.assign(TIPO, {R:"Residencia de mayores",D:"Centro de día de mayores",H:"Hogar o centro social de mayores"});
+RAW2.trim().split("\n").forEach(l => {
+  const [zone, t, name, loc, dir, tel, al, nota] = l.split("|"), park = ZP[zone], P = PARK[park];
+  const other = Object.keys(PARK).find(k => k !== park && PARK[k].z === P.z);
+  const dest = [(t === "R" && !/^(Residencia|Piso)/.test(name) ? "Residencia " : "") + name.replace(/ \(.*/, "") + (t === "H" ? " de mayores" : ""), dir, loc, "La Rioja"].filter(Boolean).join(", ");
+  D.push({id:"m-" + slug(name + " " + loc), name, t, may:1, sem:t === "H" ? "ÁMBAR" : "ROJO", n:al ? +al : null, nota, loc, dir, zone, muni:park, tel, group:TIPO[t],
+    addr:dir ? dir + " · " + loc : loc + " · falta la calle",
+    routes:[park, other].map(k => ({label:"desde " + PARK[k].n, nav:mapsR(PARK[k], dest, 1), alt:mapsR(PARK[k], dest, 0)})),
+    map:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dest)});
+});
+D.filter(d => d.may).forEach(d => d.vec = d.dir ? D.filter(x => x !== d && x.loc === d.loc && x.dir === d.dir) : []);
+
+const CK_M = [
+["1. Llegada y accesos",[
+ ["m_acc1","Acceso de la BUP hasta la fachada y hueco para la segunda BUP","Paso libre y sitio para dos camiones y ambulancias.",1],
+ ["m_acc2","Fachadas donde apoya la escala, sobre todo en habitaciones","Zona de apoyo sin árboles, cables ni coches.",1],
+ ["m_acc3","Segunda entrada o escalera, lejos de la principal","Entrada para meter mangueras sin cruzar por donde salen los residentes.",1],
+ ["m_acc4","Quién abre de noche: timbre, código o llave","El personal de noche puede estar ocupado: caja de llaves o código en el parque.",1]],"EXTERIOR"],
+["2. Agua y edificio por fuera",[
+ ["m_agu1","Hidrante más cercano: dónde y a cuántos metros","Hidrante localizado y probado.",1],
+ ["m_agu2","Columna seca","En uso hospitalario, si la altura de evacuación pasa de 15 m (CTE DB-SI 4).",0],
+ ["m_edi1","Plantas, alas y número de habitaciones en cada una","Croquis con alas y plantas.",1],
+ ["m_edi2","Depósito o central de oxígeno, gas o gasóleo","Situación, corte y distancia a habitaciones.",1],
+ ["m_edi3","Fachada, cubierta y fotovoltaica","Tipo de aislamiento y corte de continua.",0],
+ ["m_edi4","Sitio a cubierto al que llevar a los residentes","Edificio cercano acordado, con calefacción y aseos.",1]],null],
+["3. Entrada: control y documentación",[
+ ["m_doc1","Planos de planta y plano de zonas de alarma junto a la central","A la vista y al día.",1],
+ ["m_doc2","Copia de datos y planos para emergencias en la entrada","Directriz de autoprotección 2026, 2.3.5, si le aplica.",1],
+ ["m_doc3","Plan de autoprotección o protocolo de evacuación, con fecha","Plan desde 100 personas autorizadas; por debajo, protocolo (Directriz 2026, anexo I).",1],
+ ["m_doc4","Lista de residentes por habitación y cómo se mueve cada uno","Guardada en el centro. En la app, solo números: ni nombres ni diagnósticos.",1],
+ ["m_doc5","Aviso automático de la alarma: a quién llama","Con más de 100 camas, comunicación directa con bomberos en uso hospitalario (CTE DB-SI 4).",0]],"INTERIOR"],
+["4. Personal y turnos",[
+ ["m_per1","Personal de noche: cuántos y en qué planta","Número real de presentes, no de contratados.",1],
+ ["m_per2","Personal de día, fines de semana y festivos","Número por turno.",1],
+ ["m_per3","Quién manda en la emergencia en cada turno","Cargo y teléfono, también de noche.",1],
+ ["m_per4","Simulacro con el personal de noche en el último año","Al menos uno al año (Directriz 2026, 2.5.2).",1]],null],
+["5. Residentes, solo en números",[
+ ["m_res1","Cuántos andan solos, con ayuda, en silla y encamados, por ala","Tres o cuatro cifras por ala.",1],
+ ["m_res2","Encamados: en qué planta están","Mejor en planta baja.",1],
+ ["m_res3","Zona de demencia con puertas bloqueadas","Se liberan con la alarma o a mano, y el personal sabe cómo.",1],
+ ["m_res4","Residentes con oxígeno o colchón de aire: habitaciones","Señal en la puerta de la habitación.",1],
+ ["m_res5","Fumadores: dónde fuman y quién vigila","Zona exterior, nunca en la habitación.",0]],null],
+["6. Sectores y puertas",[
+ ["m_sec1","Dos sectores de incendio por planta, como mínimo","Cada uno puede acoger a los residentes del otro.",1],
+ ["m_sec2","Cuántas habitaciones hay entre dos puertas cortafuegos","Cuantas menos, mejor. Anotarlo por pasillo.",1],
+ ["m_sec3","Puertas cortafuegos: cierran solas y sin calzos","Retenedores que sueltan con la alarma.",1],
+ ["m_sec4","Puertas de habitación: cierran bien y se pueden cerrar deprisa","Con cierre automático, o el personal las cierra una a una.",1],
+ ["m_sec5","La cama pasa por la puerta y el pasillo está libre","Sin grúas, carros ni sillas aparcadas.",1],
+ ["m_sec6","Escalera protegida y ascensor de emergencia","Localizados en el plano.",0]],null],
+["7. Medios para mover personas",[
+ ["m_med1","Sábanas o colchones de evacuación: cuántos y dónde","Bajo el colchón de cada encamado, o en cada ala.",1],
+ ["m_med2","Sillas de evacuación en escaleras","Una por escalera y personal que la ha usado.",0],
+ ["m_med3","El personal lo ha practicado con peso real","Práctica con maniquí, bajando un tramo.",0]],null],
+["8. Zonas de más riesgo e instalaciones",[
+ ["m_rie1","Cocina: extinción en campana y corte de gas","Corte a mano.",1],
+ ["m_rie2","Lavandería: secadoras, pelusa y ropa apilada","Filtros limpios y puerta cerrada.",1],
+ ["m_rie3","Almacén de pañales, colchones y botellas de oxígeno","Separados, ventilados y cerrados.",1],
+ ["m_rie4","Calderas y cuadro eléctrico: cortes","Señalizados y accesibles.",1],
+ ["m_pci1","Detección en habitaciones, no solo en pasillos","En uso hospitalario, detección y alarma en todo caso (CTE DB-SI 4).",1],
+ ["m_pci2","BIE","En uso hospitalario, en todo caso (CTE DB-SI 4).",0],
+ ["m_pci3","Rociadores o corte de ventilación con la alarma","Anotar qué hay.",0]],null]
+];
+// ---- Guía de actuación ----  [título, color, subtítulo, bloques [tipo, título, líneas], origen]
+const F = {
+ nfcc:["NFCC (Reino Unido), residencias: personal y evacuación, 2021","https://nfcc.org.uk/wp-content/uploads/2023/10/Care-Homes-Staffing-and-Evacuation-Guidance-V1-18112021.pdf"],
+ boe:["Directriz Básica de Autoprotección, BOE 10/10/2026","https://www.boe.es/boe/dias/2026/10/10/pdfs/BOE-A-2026-21144.pdf"],
+ esc:["Gobierno de Escocia, seguridad contra incendios en residencias","https://www.gov.scot/publications/practical-fire-safety-guidance-existing-care-homes/pages/3/"],
+ nfpa:["NFPA, residencias de ancianos","https://www.nfpa.org/es/education-and-research/building-and-life-safety/nursing-homes"],
+ osa:["Osalan-Osakidetza, guía 13: evacuación","https://www.euskadi.eus/informacion/publicaciones/web01-s2ing/es/adjuntos/GuiaSL13c.pdf"],
+ lfb:["Bomberos de Londres, equipos sanitarios y riesgo de incendio","https://www.london-fire.gov.uk/safety/carers-and-support-workers/specialist-health-equipment/"],
+ wy:["Bomberos de West Yorkshire, oxígeno y colchones de aire","https://www.westyorksfire.gov.uk/sites/default/files/2026-06/pre-lea-006_medicines_and_medical_devices_a5_12pp.pdf"],
+ dev:["Bomberos de Devon y Somerset, equipos sanitarios","https://www.dsfire.gov.uk/node/537/printable/print"],
+ vil:["elDiario.es, incendio de Villafranca de Ebro, 15/11/2024","https://www.eldiario.es/aragon/sociedad/mueren-diez-personas-incendio-residencia-ancianos-villafranca-ebro-zaragoza_1_11822409.amp.html"],
+ cte:["Resumen del CTE DB-SI 4 (Normatia)","https://normatia.com/es/recursos/calculadora/dotacion-pci/"]
+};
+const GUIAM = {
+ decidir:{t:"Decidir",s:"Confinar, mover o vaciar",c:"#c62828",b:[
+  ["#0b1f3a","Pregunta al responsable",["¿Qué habitación arde y <b>está cerrada su puerta</b>?","¿A quién se ha movido y quién falta, por habitación?","¿Cuántos sois ahora mismo?","¿Quién tiene oxígeno en esa zona?","Pide el plano de planta y el de zonas de alarma. Suelen estar junto a la central."]],
+  ["#2e7d32","1. Cerrar y confinar",["Fuego en una habitación <b>ya vacía</b>, puerta cerrada y pasillo limpio.","Sal de la duda: ¿queda alguien en esa habitación?","Mantén cerradas las demás puertas. Los que están fuera de esa zona <b>se quedan</b>."]],
+  ["#8a5a00","2. Mover al sector de al lado",["Humo en el pasillo, o una puerta que no cierra.","Vacía solo esa zona, en la misma planta, detrás de una puerta cortafuegos.","Es la maniobra normal en una residencia."]],
+  ["#c62828","3. Vaciar el edificio",["Humo o fuego que aparece donde no debería: la separación ha fallado.","Cubierta o falso techo ardiendo, o no hay segundo sector.","Decídelo pronto y pide medios antes de empezar: es la opción más lenta."]]],f:["nfcc","nfpa","esc"],p:"La escala de tres pasos es una propuesta mía a partir de estas fuentes."},
+ salida:{t:"Reparto 4 + 4",s:"Primera BUP y refuerzo",c:"#0b1f3a",b:[
+  ["#c62828","Con la llamada, antes de llegar",["Pide ya el segundo parque, ambulancias y Policía Local.","Pregunta al centro: planta, puerta cerrada o no, personal presente.","Que saquen al de la habitación solo si no hay humo, cierren puertas y empiecen a mover a los de esa zona."]],
+  ["#0b1f3a","Primera dotación: mando y 3",["<b>Mando:</b> responsable, plano, decisión y recuento. Fija por dónde se entra.","<b>Binomio:</b> con ERA y línea, a la puerta de la habitación. Si hay alguien dentro, rescate. Si no queda nadie, puerta cerrada.","<b>Tercer bombero:</b> bomba y agua. Corta ventilación y gas con el personal. Antes de cortar la luz, pregunta qué se apaga: oxígeno, colchones, cierres.","<b>Personal del centro:</b> sigue moviendo residentes en zona sin humo. Nunca entra en el humo."]],
+  ["#8a5a00","Lo que no podéis hacer a la vez",["Con cuatro no se ataca y se evacua un pasillo entero al mismo tiempo.","Si hay residentes en el humo, puede tocar <b>apoyar la evacuación antes que apagar</b>."]],
+  ["#1a5c8a","Segunda dotación, a unos 10 minutos",["<b>Binomio:</b> búsqueda habitación por habitación en la zona del fuego, y marca cada puerta revisada.","<b>Mando:</b> se queda con la evacuación y el sector seguro.","<b>Tercer bombero:</b> ventilación, solo cuando lo ordene el mando y con el fuego controlado."]]],f:["nfcc"],p:"El reparto de puestos es propuesta mía para vuestras dotaciones. Falta decidir quién lleva la escala."},
+ mover:{t:"Evacuación por sectores",s:"Horizontal y por orden",c:"#8a5a00",svg:1,b:[
+  ["#c62828","Orden de salida",["1.º La habitación del fuego.","2.º Las de al lado y la de enfrente.","3.º El resto de esa zona.","4.º Los otros sectores, solo si el fuego avanza o lo manda el jefe de intervención."]],
+  ["#0b1f3a","Reglas",["Puerta que cruzas, puerta que cierras.","<b>Una manguera bajo la puerta la deja abierta</b> y el humo pasa. Entra por otra escalera o puerta si la hay.","No bajes escaleras si el sector de al lado aguanta.","Cuenta en el sector seguro, no en la calle."]],
+  ["#2e7d32","Cómo se mueve a cada uno",["Anda: en grupo, con un cuidador delante y otro detrás.","Silla de ruedas: en su silla, hasta el sector de al lado.","Encamado: cama con ruedas si cabe. Si no, sábana o colchón de evacuación, arrastrando entre dos.","Demencia: una persona conocida, de la mano. Puede volver a su habitación: vigila la puerta."]]],f:["nfcc","osa","esc"],p:"Las técnicas de traslado son práctica general, sin validar por el CEIS."},
+ tiempo:{t:"¿Da tiempo?",s:"Calcula la evacuación",c:"#1a5c8a",calc:1,b:[],f:["nfcc"],p:"La NFCC da unos 2,5 minutos por residente con movilidad reducida y dos cuidadores. Es orientativo: no cuenta humo, cansancio ni escaleras."},
+ peligros:{t:"Peligros propios",s:"Oxígeno, colchones, puertas",c:"#7a1fa2",b:[
+  ["#c62828","Oxígeno",["No arde, pero hace que todo arda más rápido y con más calor.","Impregna ropa y sábanas y sigue ahí después de cerrarlo.","Las botellas pueden reventar con el calor. Localízalas, ciérralas y enfríalas."]],
+  ["#8a5a00","Colchón de aire",["Se reconoce por la bomba enchufada y el tubo que va al colchón.","Si se pincha con fuego, sopla aire y lo aviva.","Corta la corriente, pero <b>puede llevar batería</b> y seguir soplando."]],
+  ["#0b1f3a","Cremas, pañales y ropa",["Las cremas grasas empapan sábanas y vendas, que arden antes y con más fuerza.","Los almacenes de pañales y colchones dan mucho humo."]],
+  ["#1a5c8a","Puertas bloqueadas",["Zonas de demencia con código o cierre eléctrico: pregunta cómo se abren sin corriente.","Puertas con calzo: quítalo al pasar."]]],f:["wy","dev","lfb"],p:"Lo de almacenes y puertas bloqueadas es criterio mío."},
+ noche:{t:"De noche",s:"Poco personal y dormidos",c:"#24406b",b:[
+  ["#0b1f3a","Qué cambia",["Pueden ser dos o tres cuidadores para todo el edificio.","Quien te abre la puerta deja de mover residentes. Lleva el código o la llave.","Todos están en su habitación: el recuento es más fácil que de día."]],
+  ["#c62828","Villafranca de Ebro, 15/11/2024",["Empezó hacia las cinco de la madrugada, en una habitación. Murieron diez personas, por humo.","Las llamas casi no salieron de allí. <b>El humo, sí.</b>","La puerta cortafuegos cerrada salvó la otra mitad del edificio.","Era de una sola planta: no hacen falta alturas para que sea grave."]],
+  ["#2e7d32","Lo que me llevaría de ahí",["Revisa puertas de habitación y cortafuegos en cada visita. Es lo primero.","Pregunta siempre por la plantilla de noche."]]],f:["vil","nfcc"],p:"Las lecciones son mías, no de un informe oficial de la investigación."},
+ fuera:{t:"Fuera y después",s:"Recuento, frío y traslado",c:"#2e7d32",b:[
+  ["#2e7d32","Zona de espera",["A cubierto y con calor. En pijama y en la calle se enfrían en minutos.","Un cuidador por grupo, para que nadie se marche.","Pulsera o etiqueta con nombre y habitación. La pone el centro."]],
+  ["#c62828","Sanitario",["Todo el que haya respirado humo lo ve un sanitario, aunque diga que está bien.","Avisa de quién necesita oxígeno: el suyo se ha quedado dentro.","El personal saca la lista de medicación, si se puede sin riesgo."]],
+  ["#0b1f3a","Recuento y realojo",["Lista por habitación contra personas presentes. Incluye visitas y personal.","Quien se va en ambulancia se apunta: quién y a qué hospital.","El realojo lo llevan el centro, el ayuntamiento y Servicios Sociales, a través del 112."]]],f:[],p:"Página entera propuesta por mí. Contrástala con los sanitarios y con SOS Rioja."},
+ norma:{t:"Qué se les exige",s:"Para las visitas",c:"#55606e",b:[
+  ["#0b1f3a","Autoprotección, desde octubre de 2026",["Residencias y centros de día con <b>100 personas o más</b> autorizadas, sin contar personal: plan de autoprotección.","Por debajo de 100: protocolo de evacuación o emergencia.","Simulacro al menos una vez al año. Revisión del plan, cada cinco años como mucho.","Los planes ya vigentes tienen hasta cuatro años para adaptarse."]],
+  ["#1a5c8a","CTE, si se trata como uso hospitalario",["Se aplica cuando la mayoría necesita ayuda para salir.","BIE, detección y alarma: en todo caso.","Más de 100 camas: comunicación directa con bomberos.","Columna seca: altura de evacuación de más de 15 m."]],
+  ["#8a5a00","Ojo",["Muchos edificios son anteriores al CTE. Que no lo cumplan no significa que incumplan la ley: depende de su licencia y sus reformas.","Anota lo que ves. La exigencia la valora el técnico."]]],f:["boe","cte"],p:"Resumen no jurídico."}
+};
+
+</script>
+<script>
+// Centros educativos · demo sobre la app de empresas (sin base de datos)
+(() => {
+"use strict";
+const BUCKET = "privado";
+const PC = "https://www.proteccioncivil.es/web/guest/detalle-ficha-intervencion?p_p_id=com_grupoica_publicador_PublicadorPortlet_INSTANCE_vZ7ZzuuM3PEN&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_com_grupoica_publicador_PublicadorPortlet_INSTANCE_vZ7ZzuuM3PEN_javax.portlet.action=buscarResultados&_com_grupoica_publicador_PublicadorPortlet_INSTANCE_vZ7ZzuuM3PEN_numeroOnu=";
+const app = document.getElementById("app"), tabsEl = document.getElementById("tabs"), tabnav = document.getElementById("tabnav");
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const rich = s => esc(s).replace(/&lt;(\/?)(b|i)&gt;/g, "<$1$2>");
+const ul = a => `<ul>${(a || []).map(x => `<li>${rich(x)}</li>`).join("")}</ul>`;
+const fday = s => { try { return new Date(s).toLocaleDateString("es-ES"); } catch (e) { return s; } };
+const fdate = s => { try { return new Date(s).toLocaleString("es-ES", {day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); } catch (e) { return s; } };
+const errTxt = e => (e && (e.message || e.error_description)) || String(e);
+const MEM = {}; // si el navegador no deja guardar, se guarda en memoria
+const LSP = (() => { try { const k = "__p"; localStorage.setItem(k, "1"); localStorage.removeItem(k); const P = "cmb:", own = () => { const a = []; for (let i = 0; i < localStorage.length; i++) { const q = localStorage.key(i); if (q && q.startsWith(P)) a.push(q.slice(P.length)); } return a; }; return { getItem: k => localStorage.getItem(P + k), setItem: (k, v) => localStorage.setItem(P + k, v), removeItem: k => localStorage.removeItem(P + k), key: i => own()[i] ?? null, get length(){ return own().length; } }; } catch (e) { return { getItem: k => k in MEM ? MEM[k] : null, setItem: (k, v) => { MEM[k] = v; }, removeItem: k => { delete MEM[k]; }, key: i => Object.keys(MEM)[i], get length(){ return Object.keys(MEM).length; } }; } })();
+const ls = { get(k, d) { try { const v = LSP.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { LSP.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+function toast(t){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+const IC = {
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  emp:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
+  int:'<path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/>',
+  rev:'<path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M8 13l3 3 5-6"/>',
+  pla:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  go:'<path d="M3 11l18-8-8 18-2-8z"/>',
+  tel:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  send:'<path d="M4 12l16-8-6 16-3-6z"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>'
+};
+const svg = (k, c = "currentColor", s = 24, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+
+// ---------- datos ----------
+const ZN = {};
+const MUNI = {}; Object.keys(PARK).forEach(k => MUNI[k] = {n: PARK[k].n, z: Object.keys(ZP).filter(z => ZP[z] === k)});
+const muniDe = d => d.muni;
+let MU = (() => { try { const v = JSON.parse(LSP.getItem("muni_c_baja")); return MUNI[v] ? v : "arnedo"; } catch (e) { return "arnedo"; } })();
+let KD = "edu"; try { if (JSON.parse(LSP.getItem("kind")) === "may") KD = "may"; } catch (e) {}
+const enKD = d => !!d.may === (KD === "may");
+const nf = n => n.toLocaleString("es-ES", {useGrouping: "always"});
+const SEMS = ["ROJO","ÁMBAR","VERDE","SIN DATOS"];
+const SEMC = {"ROJO":"#c62828","ÁMBAR":"#f2a516","VERDE":"#2e7d32","SIN DATOS":"#b0bcc5"};
+const SEML = {"ROJO":"No salen solos","ÁMBAR":"Evacuación asistida","VERDE":"Evacuación autónoma","SIN DATOS":"Sin evaluar"};
+const SEMX = {"ROJO":"Menores de 3 años: hay que sacarlos en brazos o en cuna.","ÁMBAR":"Niños pequeños o más de 500 personas: salen con ayuda y organización.","VERDE":"Alumnado de 12 años o más: sale por su pie, salvo movilidad reducida."};
+const semx = d => d.t === "R" ? "Hay que moverlos uno a uno. De noche, con muy poco personal." : d.t === "D" ? "La mayoría necesita ayuda. Abre de día y con personal." : d.t === "H" ? "Mayores que andan solos, pero despacio. Mucha gente en actos y comidas." : SEMX[d.sem];
+const uni = d => d.may ? (d.t === "H" ? "personas" : "plazas") : "alumnos";
+const semCls = s => "c-" + (s === "SIN DATOS" ? "SIN" : s);
+const byId = id => D.find(d => d.id === id);
+let CKX = CK, ALLIT = CK.flatMap(g => g[1]);
+let NSTEP = CK.length + 1; // 0 = datos de la visita, 1..9 = bloques
+
+// ---------- revisión local (mismo almacenamiento que la app actual) ----------
+const LK = id => "rev:" + id;
+const revLoad = id => { const o = ls.get(LK(id), {}); return { st: o.st || {}, mt: o.mt || {} }; };
+const revSave = (id, r) => ls.set(LK(id), r);
+const lastT = r => Math.max(0, r.mt._t || 0, ...Object.values(r.st).map(v => v.t || 0));
+const usaCK = d => { CKX = d.may ? CK_M : CK; ALLIT = CKX.flatMap(g => g[1]); NSTEP = CKX.length + 1; }; // cada tipo de centro tiene su lista
+const nMarks = r => Object.values(r.st).filter(v => v && v.s).length;
+function pendientes(){
+  const out = [];
+  for (let i = 0; i < LSP.length; i++) {
+    const k = LSP.key(i); if (!k || !k.startsWith("rev:")) continue;
+    const id = k.slice(4), d = byId(id); if (!d) continue;
+    const r = revLoad(id); if (!nMarks(r)) continue;
+    if (lastT(r) > (ls.get("sent:" + id, 0) || 0)) out.push(d);
+  }
+  return out;
+}
+const IDB = (() => { let p; return () => p || (p = new Promise((res, rej) => { const r = indexedDB.open("centros-fotos-baja", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); })();
+const idbPut = (k, v) => IDB().then(db => new Promise((res, rej) => { const t = db.transaction("f", "readwrite"); t.objectStore("f").put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }));
+const idbGet = k => IDB().then(db => new Promise((res, rej) => { const r = db.transaction("f").objectStore("f").get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+const idbDel = k => IDB().then(db => new Promise(res => { const t = db.transaction("f", "readwrite"); t.objectStore("f").delete(k); t.oncomplete = res; t.onerror = res; }));
+const URLS = {};
+async function phUrl(k){ if (URLS[k]) return URLS[k]; const b = await idbGet(k).catch(() => null); return b ? (URLS[k] = URL.createObjectURL(b)) : ""; }
+function shrink(file, max = 1600, q = 0.82){
+  return new Promise(res => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b || file), "image/jpeg", q); };
+    im.onerror = () => { URL.revokeObjectURL(u); res(file); }; im.src = u; });
+}
+function report(d, r){
+  const L = [], g = k => r.mt[k] || "—";
+  L.push("REVISIÓN FÍSICA · " + d.name, String(d.addr).replace(/<[^>]+>/g, ""), "");
+  L.push("Fecha: " + g("fecha") + " · Dotación: " + g("dot") + " · Jefe: " + g("jefe"));
+  L.push("Atendió: " + g("aten") + " · Contacto 24 h: " + g("c24"), "");
+  const by = s => ALLIT.filter(([id]) => (r.st[id] || {}).s === s);
+  const nf = id => ((r.st[id] || {}).p || []).length, fp = id => nf(id) ? ` (${nf(id)} foto${nf(id) > 1 ? "s" : ""})` : "";
+  const si = by("si"), no = by("no"), na = by("na");
+  L.push(`FALTA Y CONVENIENTE TENER (${no.length})`);
+  no.forEach(([id, l, rr, c]) => L.push(`- ${c ? "[CRÍTICO] " : ""}${l}. Conveniente: ${rr}${r.st[id].d ? " Nota: " + r.st[id].d : ""}${fp(id)}`));
+  L.push("", `TIENE Y DÓNDE (${si.length})`);
+  si.forEach(([id, l]) => L.push(`- ${l}: ${r.st[id].d || "ubicación sin anotar"}${fp(id)}`));
+  if (na.length) { L.push("", `NO APLICA (${na.length})`); na.forEach(([id, l]) => L.push("- " + l)); }
+  L.push("", `Sin revisar: ${ALLIT.length - si.length - no.length - na.length} de ${ALLIT.length}`);
+  if (r.mt.obs) L.push("", "OBSERVACIONES", r.mt.obs);
+  const tot = ALLIT.reduce((a, [id]) => a + nf(id), nf("gen")); if (tot) L.push("", `Fotos tomadas en la visita: ${tot}`);
+  return L.join("\n");
+}
+
+// ---------- Supabase ----------
+const SB = null; // demo: sin conexión con la base de datos
+let ses = null, perfil = null;
+const miembro = () => perfil && perfil.rol, admin = () => perfil && perfil.rol === "admin", uid = () => ses && ses.user && ses.user.id;
+async function cargaPerfil(){
+  if (!SB) return;
+  try {
+    const { data } = await SB.auth.getSession(); ses = data.session; perfil = null;
+    if (ses) { const em = (ses.user.email || "").toLowerCase(); const r = await SB.from("autorizados").select("email,rol,nombre").eq("email", em).maybeSingle(); perfil = r.data || { email: em, rol: null }; }
+  } catch (e) {}
+}
+if (SB) SB.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") setTimeout(() => cargaPerfil().then(render), 0); });
+async function blobDe(path){
+  const k = "pl:" + path;
+  try { const b = await idbGet(k); if (b) return b; } catch (e) {}
+  const { data, error } = await SB.storage.from(BUCKET).download(path); if (error) throw error;
+  try { await idbPut(k, data); } catch (e) {} return data;
+}
+const avisa = (tabla, id, nombre) => { try { SB.functions.invoke("aviso", { body: { tabla, id, nombre } }).catch(() => {}); } catch (e) {} };
+function loginHtml(k, why){
+  return `<div class="card" style="display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;gap:10px;align-items:center">${svg("lock", "#1a5c8a", 30)}<b style="font-size:19px">Entrar con tu correo</b></div>
+  <p class="muted" style="margin:0">${why || "Planos y revisiones solo para la dotación autorizada."} Sin contraseña: te llega un código al correo.</p>
+  <div class="fld"><label for="lm_${k}">Correo</label><input type="email" id="lm_${k}" autocomplete="email" inputmode="email" value="${esc(ls.get("nb_mail", ""))}" placeholder="nombre@gmail.com"></div>
+  <button class="btn blu" data-act="otp" data-k="${k}">Enviarme el código</button>
+  <div id="lc_${k}" style="display:none;flex-direction:column;gap:10px"><div class="fld"><label for="lt_${k}">Código del correo</label><input id="lt_${k}" inputmode="numeric" autocomplete="one-time-code" placeholder="123456"></div>
+  <button class="btn grn" data-act="ver" data-k="${k}">Entrar</button></div>
+  <p class="muted" id="lmsg_${k}" style="margin:0"></p></div>`;
+}
+const noAut = () => `<div class="alert"><b>Tu correo no está autorizado.</b> Pide a Raúl que te dé de alta.<div style="margin-top:8px"><button class="btn sm" data-act="out">Salir</button></div></div>`;
+
+// ---------- cabecera y pestañas ----------
+const hdr = (title, back, cls = "", sub = "") => `${back ? `<a class="bk" href="${back[0]}" aria-label="Volver a ${esc(back[1])}"><span class="bp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Volver</span><span class="bd2">${esc(back[1])}</span></a>` : ""}<div class="hdr ${cls}${back ? " cb" : ""}"><h1>${esc(title)}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+function setTabs(d, on){
+  if (!d) { tabsEl.hidden = true; app.classList.add("notabs"); return; }
+  tabsEl.hidden = false; app.classList.remove("notabs");
+  const r = revLoad(d.id), step = r.mt._step || 0;
+  tabnav.innerHTML = [["emp","Centro",`#/e/${d.id}`],["int","Intervención",`#/e/${d.id}/int`],["rev","Revisión",`#/e/${d.id}/r/${step}`],["pla","Planos",`#/e/${d.id}/planos`]]
+    .map(([k,l,h]) => `<a href="${h}" class="${k === on ? "on" : ""}" ${k === on ? 'aria-current="page"' : ""}>${svg(k, "currentColor", 28, 2)}${l}</a>`).join("");
+}
+
+// ---------- INICIO ----------
+function vHome(){
+  setTabs(null);
+  const pend = pendientes(), its = D.filter(d => muniDe(d) === MU && enKD(d)), zs = MUNI[MU].z.filter(z => its.some(d => d.zone === z)), may = KD === "may", u = may ? "plazas" : "alumnos";
+  const sum = l => l.reduce((s, d) => s + d.n, 0), n0 = its.filter(d => d.t === (may ? "R" : "I"));
+  const cuna = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8z"/></svg>`;
+  const tile = (z, i) => { const it = its.filter(d => d.zone === z), r = it.filter(d => d.t === (may ? "R" : "I")).length, sm = sum(it);
+    return `<a class="ht${i < 2 ? " big" : ""}" href="#/z/${z}"><span class="tt"><b>${esc(ZS[z][0])}</b><span class="s">${esc(ZS[z][1])}</span></span>
+    <span class="bt"><span class="n">${it.length}<small>${it.length === 1 ? "centro" : "centros"} ${sm ? `<br>${nf(sm)} ${u}` : ""}</small></span>${r ? `<span class="pill" aria-label="${r} ${may ? "residencias" : "de 0 a 3 años"}">${cuna}${r}</span>` : ""}</span></a>`; };
+  const pl = pend.length ? `<div class="hw pend"><span class="dt" style="background:#ff6b5e"></span><b>${pend.length === 1 ? "1 revisión sin enviar" : pend.length + " revisiones sin enviar"}</b></div>` : "";
+  app.innerHTML = `<div class="hm">
+  <div class="htop"><img src="${LOGO}" alt="Escudo del CEIS-Rioja"><div><div class="k">Colegios y mayores · Parque de ${PARK[MU].n}</div><h1>Rioja Baja</h1></div></div>
+  <div class="hstripe"></div>
+  <div class="hseg" role="group" aria-label="Parque">${Object.keys(PARK).map(k => `<button type="button" class="${k === MU ? "on" : ""}" data-act="muni" data-m="${k}" aria-pressed="${k === MU}">${PARK[k].n}</button>`).join("")}</div>
+  <div class="hseg kd" role="group" aria-label="Tipo de centro">${[["edu", "Colegios"], ["may", "Mayores"]].map(([k, l]) => `<button type="button" class="${k === KD ? "on" : ""}" data-act="kind" data-m="${k}" aria-pressed="${k === KD}">${l}</button>`).join("")}</div>
+  <form class="hsr" id="sform" role="search">${svg("search", "#6b7a8f", 24)}<label for="q" class="sr">Buscar centro</label><input id="q" placeholder="¿A qué centro vamos?" autocomplete="off"><button>Buscar</button></form>
+  <div id="sres"></div>
+  <div id="homebody">
+  <div class="hsh"><b>Zona ${esc(PARK[MU].n)}</b><span>${its.length} centros · ${nf(sum(its))} ${u}</span></div>
+  <div class="hg">${zs.map(tile).join("")}</div>
+  <p class="hmut" style="font-size:14px">${may ? `En rojo, residencias: ${n0.length} en esta zona, con ${nf(sum(n0))} plazas. Faltan plazas de algunos centros de día y hogares.` : `En rojo, escuelas de 0 a 3 años: ${n0.length} en esta zona, con ${nf(sum(n0))} niños que no salen solos.`}</p>
+  </div>
+  <div class="hfoot">Piloto · no es una publicación oficial del CEIS-Rioja</div>
+  </div>
+  <div class="hbot">${pl}<div class="dock"><a href="#/mis">${svg("rev", "#fff", 22)}Revisiones<span class="bd" id="hbd"${pend.length ? "" : " hidden"}>${pend.length}</span></a><a href="#/guia">${svg("int", "#fff", 22)}Guía</a><a class="sos" href="tel:112" aria-label="Llamar al 112">${svg("tel", "#fff", 24, 2.4)}112</a></div></div>`;
+  const q = $("q"), nz = x => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const run = () => {
+    const w = nz(q.value).split(/\s+/).filter(Boolean), box = $("sres"), hb = $("homebody");
+    hb.hidden = !!w.length; if (!w.length) { box.innerHTML = ""; return; }
+    const res = D.filter(d => { const t = nz([d.name, d.group, d.addr, ({I:"guarderia",S:"instituto",R:"residencia ancianos asilo mayores",D:"mayores ancianos",H:"mayores jubilados"})[d.t] || "colegio"].join(" ")); return w.every(x => t.includes(x)); }).sort((x, y) => (muniDe(x) !== MU) - (muniDe(y) !== MU) || !enKD(x) - !enKD(y));
+    box.innerHTML = res.length ? `<div style="display:flex;flex-direction:column;gap:8px">${res.map(entCard).join("")}</div>` : `<p class="hmut">No hay ningún centro con «${esc(q.value)}». Prueba con el pueblo o la calle.</p>`;
+  };
+  q.addEventListener("input", run);
+  $("sform").addEventListener("submit", e => { e.preventDefault(); run(); q.blur(); });
+}
+const entCard = d => `<a class="ent" href="#/e/${d.id}"><span class="bar" style="background:${SEMC[d.sem]}"></span><span style="flex:1;min-width:0"><b>${esc(d.name)}</b><span class="s">${esc(d.loc)} · ${esc(d.group)}</span></span>${d.n ? `<span class="na2"><b>${nf(d.n)}</b>${uni(d)}</span>` : ""}</a>`;
+
+// ---------- LISTA ----------
+function vZona(z){
+  setTabs(null);
+  const it = D.filter(d => d.zone === z && enKD(d));
+  app.innerHTML = hdr(ZS[z][0], ["#/", "Inicio"], "blu", esc(ZS[z][1])) + `<div class="pad">${SEMS.map(s => { const g = it.filter(d => d.sem === s).sort((x, y) => y.n - x.n); return g.length ? `<div class="zh"><span class="dot" style="background:${SEMC[s]}"></span> ${SEML[s]} (${g.length})</div>${g.map(entCard).join("")}` : ""; }).join("")}</div>`;
+}
+
+// ---------- FICHA ----------
+function ficha(d, tab, rest){
+  if (muniDe(d) !== MU) { MU = muniDe(d); try { LSP.setItem("muni_c_baja", JSON.stringify(MU)); } catch (x) {} }
+  const rec = ls.get("recientes", []).filter(x => x !== d.id); rec.unshift(d.id); ls.set("recientes", rec.slice(0, 6));
+  if (tab === "int") return vInt(d);
+  if (tab === "planos") return vPlanos(d);
+  if (tab === "r") return vRev(d, rest);
+  return vEmp(d);
+}
+const fhdr = d => hdr(d.name, [`#/z/${d.zone}`, ZS[d.zone][0]]);
+function vEmp(d){
+  setTabs(d, "emp");
+  app.innerHTML = fhdr(d) + `<div class="pad">
+  <div class="risk ${semCls(d.sem)}"><b>${SEML[d.sem]}</b><span>${semx(d)}</span></div>
+  ${d.n ? `<div class="card kn"><div><b>${nf(d.n)}</b><span>${d.may ? "plazas" : "alumnos, curso 2026/27"}<br>más el personal, sin contar</span></div></div>` : `<div class="card muted">No tengo el dato de plazas. Preguntar en la visita.</div>`}
+  ${d.nota ? `<div class="warn"><b>Por confirmar.</b> ${esc(d.nota)}</div>` : ""}
+  ${d.may && d.t !== "H" && d.n >= 100 ? `<div class="card"><b>100 plazas o más.</b> Por tamaño le tocaría plan de autoprotección. <a href="#/guia/norma" style="text-decoration:underline">Qué se les exige</a></div>` : ""}
+  <div class="card" style="font-size:17px">${esc(d.addr)}<br><span class="muted">${esc(d.group)}</span></div>
+  ${d.dir ? "" : `<div class="warn"><b>Falta la calle.</b> La fuente que he usado no la da. La ruta busca el centro por su nombre y puede llevar al centro del pueblo.</div>`}
+  ${d.vec.length ? `<div class="warn"><b>Misma dirección:</b> ${d.vec.map(x => `<a href="#/e/${x.id}" style="text-decoration:underline">${esc(x.name)}</a> ${x.n ? ` (${nf(x.n)})` : ""}`).join(", ")}. Confirmar si comparten edificio y punto de encuentro.</div>` : ""}
+  ${d.routes.map(r => `<div class="row2"><a class="btn grn" href="${esc(r.nav)}" target="_blank" rel="noopener">${svg("go", "#fff")} Ir ${esc(r.label)}</a><a class="btn" href="${esc(r.alt)}" target="_blank" rel="noopener">Ver ruta</a></div>`).join("")}
+  <div class="row2"><a class="btn" href="${esc(d.map)}" target="_blank" rel="noopener">Ver en el mapa</a>${d.tel ? `<a class="btn" href="tel:${d.tel}" style="white-space:nowrap;padding:0 6px;font-size:16px">${svg("tel")} ${d.tel.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4")}</a>` : `<span class="btn" style="opacity:.6">Sin teléfono</span>`}</div>
+  <p class="muted" style="margin:0">Teléfono del centro${d.may ? "" : ", en horario escolar"}. Las rutas son de turismo: validar gálibo y giro del camión.</p>
+  <a class="card" href="#/e/${d.id}/planos" style="display:flex;gap:10px;align-items:center">${svg("lock", "#1a5c8a", 26)}<span class="muted">Planos, horarios y última revisión: solo con correo autorizado.</span></a>
+  <details class="card"><summary>Lo que falta por saber</summary>${ul(d.may ? ["Plantas, alas y sectores.", "Personal de noche.", "Cuántos andan, van en silla o están encamados, por ala.", "Oxígeno y colchones de aire.", "Segunda entrada, hidrante y sitio a cubierto."] : ["Plantas, edificios y altura.", d.t === "S" ? "Laboratorios, talleres y sus productos." : "En qué planta están las aulas de los más pequeños.", "Hidrante más cercano.", "Punto de encuentro y alternativa según el viento.", "Quién abre fuera de horario."])}<p class="muted">Se completa en la visita, desde la pestaña Revisión.</p></details>
+  <p class="muted" style="margin:0">${d.may ? "Fuente: web de Servicios Sociales del Gobierno de La Rioja, noticias y un directorio privado. Comprobar en la visita." : "Fuente: Gobierno de La Rioja, centros educativos por localidades, curso 2026/27."}</p>
+  </div>`;
+}
+async function pintaUltRev(d){
+  const box = $("ultrev"); if (!box) return;
+  if (!SB || !ses) { box.innerHTML = `<a class="card" href="#/e/${d.id}/planos" style="display:flex;gap:10px;align-items:center">${svg("lock", "#1a5c8a", 26)}<span class="muted">Última revisión y planos: entra con tu correo.</span></a>`; return; }
+  if (!miembro()) { box.innerHTML = ""; return; }
+  const { data, error } = await SB.from("revisiones").select("id,grupo,resumen,fotos,estado,motivo,creado,validado_por,validado_en,autor_email").eq("empresa", d.id).order("creado", { ascending: false }).limit(20);
+  if (!$("ultrev")) return;
+  if (error) { box.innerHTML = `<p class="muted">Sin conexión con el parque.</p>`; return; }
+  const val = data.filter(r => r.estado === "validada"), mias = data.filter(r => r.estado !== "validada" && r.autor_email === perfil.email);
+  let h = "";
+  if (val.length) { const r = val[0], s = r.resumen || {};
+    const falt = (s.texto || "").split("\n").filter(l => l.startsWith("- ")).slice(0, 0);
+    h += `<div class="ok"><b style="font-size:17px;color:#1f5e23">Última revisión: ${fday(s.fecha || r.creado)}</b><br><span><b>${s.si || 0}</b> tiene · <b style="color:#c62828">${s.no || 0} faltan</b> · ${s.na || 0} no aplica · ${r.fotos.length} fotos</span>
+    <details style="margin-top:6px"><summary style="font-weight:700;color:#1a5c8a;cursor:pointer">Ver revisión completa</summary><pre class="rp">${esc(s.texto || "")}</pre><button class="btn sm" style="margin-top:8px" data-act="fotos" data-id="${r.id}">Ver fotos (${r.fotos.length})</button><div class="ph" id="th_${r.id}" style="margin-top:8px"></div></details>
+    ${val.length > 1 ? `<details style="margin-top:6px"><summary style="font-weight:700;color:#1a5c8a;cursor:pointer">Historial (${val.length - 1})</summary>${val.slice(1).map(x => `<p style="margin:6px 0">${fday((x.resumen || {}).fecha || x.creado)} · ${esc(x.grupo || "")} · ${(x.resumen || {}).no || 0} faltaban</p>`).join("")}</details>` : ""}</div>`;
+  } else h += `<div class="card muted">Este centro aún no tiene revisiones validadas.</div>`;
+  mias.forEach(r => { h += `<div class="${r.estado === "rechazada" ? "alert" : "warn"}" style="margin-top:10px"><b>Tu revisión del ${fdate(r.creado)}</b> <span class="est ${r.estado === "rechazada" ? "r" : "p"}">${r.estado.toUpperCase()}</span>${r.motivo ? `<br>Motivo: ${esc(r.motivo)}` : ""}</div>`; });
+  box.innerHTML = h;
+  FOTOS = {}; data.forEach(r => FOTOS[r.id] = r.fotos);
+}
+let FOTOS = {};
+
+// ---------- INTERVENCIÓN ----------
+function vInt(d){
+  setTabs(d, "int");
+  if (d.may) return vIntM(d);
+  const c = (col, t, l) => `<div class="gb" style="--c:${col}"><div class="gh"><b>${t}</b></div>${ul(l)}</div>`;
+  const quien = d.t === "I" ? ["<b>Ningún niño sale solo.</b> Cada bebé ocupa a un adulto, o van varios en una cuna.", "Pregunta primero por el dormitorio: a la hora de la siesta están dormidos y con menos luz.", "Pide refuerzo sanitario y manos para trasladar desde el primer aviso."]
+    : d.t === "S" ? ["Sale casi todo el alumnado por su pie, pero en grupo grande y con móvil: llegarán familias antes de que acabes.", "Busca al alumnado con movilidad reducida: suele esperar en un refugio de planta alta.", "Pregunta por laboratorio, talleres y ciclos de FP."]
+    : ["Los de 3 a 6 años salen en fila con su maestra. Si se rompe la fila, se esconden: mira bajo mesas, baños y armarios.", "Pregunta por comedor, gimnasio y patio: no están en su aula.", "Busca al alumnado con movilidad reducida o apoyo."];
+  app.innerHTML = fhdr(d) + `<div class="pad">
+  <div class="risk ${semCls(d.sem)}"><b>${nf(d.n)} alumnos</b><span>${semx(d)}</span></div>
+  ${c("#0b1f3a", "Al llegar, pregunta", ["¿<b>Falta alguien</b>? ¿Quién y dónde se le vio por última vez?", "¿Está hecho el recuento por aulas? Que te lo dé una sola persona.", "¿Dónde está el fuego o el olor y qué hay ahí?", "¿Queda alguien esperando en planta alta o confinado?", "¿Están cortados gas, electricidad y ventilación?"])}
+  ${c("#8a5a00", "Quién hay dentro", quien)}
+  ${c("#c62828", "Fuego dentro del edificio", ["Falta alguien o hay gente en planta alta: la búsqueda va primero, con línea protegida.", "Protege la escalera: puertas cerradas y sin humo, es la salida de todos.", "Escala a la fachada de las aulas ocupadas, aunque aún no haga falta.", "No cruces mangueras por la salida de los niños. Entra por otra puerta si la hay.", "Aula ocupada con el pasillo lleno de humo: puerta cerrada, rendija tapada, a la ventana, y se les saca por fuera."])}
+  ${c("#1a5c8a", "Humo de fuera o fuga de gas", ["Valora <b>confinar</b> antes que evacuar: sacar a todos al patio puede meterlos en la nube.", "Ventanas y puertas cerradas, ventilación parada, aulas del lado contrario.", "Fuga de gas dentro: evacuar, sin tocar timbres ni interruptores."])}
+  ${c("#2e7d32", "Fuera", ["Punto de encuentro lejos de fachada, camiones y humo. Si no vale, muévelo pronto.", "Repite el recuento allí, aula por aula.", "Pide Policía Local para cortar la calle y apartar a las familias.", "Los niños se entregan en otro sitio y lo hace el centro, con lista. Bomberos no entrega niños."])}
+  <div class="alert"><b>Borrador sin validar.</b> Son pautas de trabajo para este piloto, no un procedimiento del CEIS-Rioja. Revísalas antes de que las use nadie.</div>
+  </div>`;
+}
+
+// ---------- REVISIÓN ----------
+let R = null, RD = null;
+function vRev(d, rest){
+  usaCK(d); RD = d; R = revLoad(d.id);
+  const step = rest === "fin" ? "fin" : Math.max(0, Math.min(NSTEP - 1, parseInt(rest || "0", 10) || 0));
+  if (step !== "fin") { R.mt._step = step; revSave(d.id, R); }
+  setTabs(d, "rev");
+  const done = nMarks(R), sent = ls.get("sent:" + d.id, 0), isSent = sent && lastT(R) <= sent;
+  const prog = `<div class="prog" style="grid-template-columns:repeat(${NSTEP},minmax(0,1fr))">${Array.from({length: NSTEP}, (_, k) => `<span style="background:${step === "fin" || k < step ? "#2e7d32" : k === step ? "#1a5c8a" : "#d6dbe0"}"></span>`).join("")}</div>`;
+  const head = hdr("Revisión · " + d.name.replace(/\s*\(.*\)$/, ""), [`#/e/${d.id}`, "Ficha"], "ink");
+  if (step === "fin") return vRevFin(d, head, isSent);
+  if (step === 0) {
+    app.innerHTML = head + `<div class="pad">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:20px">Datos de la visita</b><span class="lbl">Paso 1 de ${NSTEP}</span></div>${prog}
+    ${isSent ? `<div class="ok">Esta revisión ya se envió el ${fdate(sent)}. Si cambias algo, habrá que volver a enviarla.</div>` : done ? `<div class="warn">Llevas ${done} de ${ALLIT.length} puntos marcados. Sigue donde lo dejaste.</div>` : ""}
+    ${META.map(([k, l, t]) => `<div class="fld"><label for="m_${k}">${esc(l)}</label><input id="m_${k}" type="${t || "text"}" data-m="${k}" value="${esc(R.mt[k] || "")}"></div>`).join("")}
+    <a class="btn blu big" href="#/e/${d.id}/r/1">Empezar ›</a>
+    <a class="btn sm" href="#/e/${d.id}/r/fin">Ir al resumen y enviar</a></div>`;
+    return;
+  }
+  const [g, items, band] = CKX[step - 1];
+  app.innerHTML = head + `<div class="pad">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:20px;line-height:1.2">${esc(g.replace(/^\d+\.\s*/, ""))}</b><span class="lbl" style="white-space:nowrap">Bloque ${step} de ${CKX.length}</span></div>${prog}
+  <span class="band">${band === "INTERIOR" || (!band && step > (RD.may ? 2 : 4)) ? "INTERIOR · de la entrada al fondo" : "EXTERIOR · sin entrar en el edificio"}</span>
+  ${items.map(([id, l, r, c]) => itemHtml(id, l, r, c)).join("")}
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><a class="btn" href="#/e/${d.id}/r/${step - 1}">‹ Atrás</a><a class="btn blu" href="#/e/${d.id}/r/${step < CKX.length ? step + 1 : "fin"}">${step < CKX.length ? "Siguiente ›" : "Terminar ›"}</a></div>
+  </div>`;
+  items.forEach(([id]) => paintPh(id));
+}
+function itemHtml(id, l, r, c){
+  const v = R.st[id] || {};
+  return `<div class="it ${v.s || ""}" id="it_${id}"><div class="t">${c ? '<span style="color:#c62828">● </span>' : ""}${esc(l)}</div>
+  <div class="r">Conveniente: ${esc(r)}</div>
+  <div class="row3 seg">${[["si","Tiene"],["no","No tiene"],["na","No aplica"]].map(([s, t]) => `<button type="button" class="s-${s}" data-act="mark" data-i="${id}" data-s="${s}" aria-pressed="${v.s === s}">${t}</button>`).join("")}</div>
+  <div class="det"><label for="d_${id}" class="sr">Dónde está o detalle</label><input id="d_${id}" data-d="${id}" placeholder="Dónde está / detalle" value="${esc(v.d || "")}">
+  <label class="cam" for="f_${id}" aria-label="Añadir foto">${svg("cam", "#fff", 26, 2)}</label><input type="file" id="f_${id}" data-f="${id}" accept="image/*" multiple hidden></div>
+  <div class="ph" id="ph_${id}"></div></div>`;
+}
+async function paintPh(id){
+  const box = $("ph_" + id); if (!box) return;
+  const ps = ((R.st[id] || {}).p) || [];
+  const out = [];
+  for (const p of ps) { const u = await phUrl(p.id); if (u) out.push(`<span><img src="${u}" alt="Foto"><button type="button" data-act="rmph" data-i="${id}" data-p="${p.id}" aria-label="Quitar foto">✕</button></span>`); }
+  if ($("ph_" + id)) $("ph_" + id).innerHTML = out.join("");
+}
+function touch(){ R.mt._t = Date.now(); revSave(RD.id, R); }
+function vRevFin(d, head, isSent){
+  const by = s => ALLIT.filter(([id]) => (R.st[id] || {}).s === s);
+  const si = by("si"), no = by("no"), na = by("na"), pend = ALLIT.length - si.length - no.length - na.length;
+  const nph = ALLIT.reduce((a, [id]) => a + (((R.st[id] || {}).p) || []).length, ((R.st.gen || {}).p || []).length);
+  app.innerHTML = head + `<div class="pad">
+  <b style="font-size:20px">Resumen</b>
+  <div class="num"><div style="background:#e8f3e9"><b style="color:#2e7d32">${si.length}</b>Tiene</div><div style="background:#fdeceb"><b style="color:#c62828">${no.length}</b>Falta</div><div style="background:#e6e9ec"><b>${na.length}</b>No aplica</div></div>
+  ${pend ? `<div class="warn">Quedan <b>${pend}</b> puntos sin marcar. <a href="#/e/${d.id}/r/1" style="font-weight:800;color:#1a5c8a">Repasar ›</a></div>` : ""}
+  ${no.length ? `<div class="card"><b>Faltan:</b><ul>${no.map(([id, l, r, c]) => `<li>${c ? "<b style='color:#c62828'>Crítico:</b> " : ""}${esc(l)}</li>`).join("")}</ul></div>` : ""}
+  <div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="fld"><label for="m_obs">Otros elementos y observaciones</label><textarea id="m_obs" data-m="obs">${esc(R.mt.obs || "")}</textarea></div>
+  <div class="det" style="align-items:center"><span style="flex:1;font-weight:700">Fotos generales (fachadas, accesos)</span><label class="cam" for="f_gen" aria-label="Añadir foto general">${svg("cam", "#fff", 26, 2)}</label><input type="file" id="f_gen" data-f="gen" accept="image/*" multiple hidden></div>
+  <div class="ph" id="ph_gen"></div><span class="muted">Fotos en total: ${nph}</span></div>
+  <div class="warn"><b>Guardada solo en este móvil.</b> El envío al parque aún no está activado. Comparte el informe para no perderlo.</div>
+  <button class="btn blu big" data-act="share">${svg("send", "#fff", 30, 2.4)} Compartir informe</button>
+  <details class="card"><summary>Más opciones</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+  <button class="btn sm" data-act="rep">Ver informe</button>
+  <button class="btn sm" data-act="clr" style="border-color:#c62828;color:#c62828">Borrar esta revisión del móvil y empezar de cero</button><pre class="rp" id="rep" hidden></pre></div></details>
+  </div>`;
+  paintPh("gen");
+}
+async function enviar(b){
+  const box = $("sendbox"), d = RD;
+  if (!SB) { box.innerHTML = `<div class="warn"><b>Todavía sin conectar.</b> Planos compartidos y envío al parque se activan más adelante, con correo autorizado.</div>`; return; }
+  if (!ses) { box.innerHTML = loginHtml("rv", "Para enviar la revisión al parque."); box.scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  if (!miembro()) { box.innerHTML = noAut(); return; }
+  if (!nMarks(R)) { box.innerHTML = `<div class="alert">No hay nada marcado en la revisión.</div>`; return; }
+  b.disabled = true; box.innerHTML = `<div class="card" id="svmsg">Preparando…</div>`;
+  const msg = $("svmsg");
+  try {
+    const id = crypto.randomUUID(), fotos = [], datos = { st: {}, mt: R.mt };
+    let n = 0, tot = 0; Object.keys(R.st).forEach(k => tot += ((R.st[k].p || []).length));
+    for (const k of Object.keys(R.st)) {
+      const v = Object.assign({}, R.st[k]), np = [];
+      for (const p of (v.p || [])) {
+        msg.textContent = `Subiendo foto ${++n} de ${tot}… no cierres la app`;
+        const bl = await idbGet(p.id).catch(() => null); if (!bl) continue;
+        const path = `rev/${uid()}/${id}/${k}-${np.length + 1}.jpg`;
+        const { error } = await SB.storage.from(BUCKET).upload(path, bl, { contentType: "image/jpeg" });
+        if (error) throw error; fotos.push(path); np.push(path);
+      }
+      v.p = np; datos.st[k] = v;
+    }
+    msg.textContent = "Guardando la revisión…";
+    const by = s => ALLIT.filter(([i]) => (R.st[i] || {}).s === s).length;
+    const resumen = { si: by("si"), no: by("no"), na: by("na"), total: ALLIT.length, fecha: R.mt.fecha || null, texto: report(d, R) };
+    const { error } = await SB.from("revisiones").insert({ id, empresa: d.id, grupo: R.mt.dot || null, datos, resumen, fotos });
+    if (error) throw error;
+    avisa("revisiones", id, d.name);
+    ls.set("sent:" + d.id, Date.now() + 1000);
+    document.body.className = "th-hib";
+    app.innerHTML = hdr("Colegios y mayores Rioja Baja") + `<div class="pad" style="align-items:center;text-align:center;padding-top:30px">
+    <div style="width:120px;height:120px;border-radius:60px;background:#2e7d32;display:flex;align-items:center;justify-content:center">${svg("check", "#fff", 70, 2.8)}</div>
+    <b style="font-size:27px;line-height:1.2">Revisión enviada al parque</b>
+    <span style="font-size:18px;color:#3a3a3a">${esc(d.name)} · ${fday(Date.now())}<br>Raúl la revisará. Cuando la valide, la verá toda la dotación.</span>
+    <div class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center"><span>Estado</span><span class="est p" style="font-size:15px">PENDIENTE</span></div>
+    <a class="btn blu" style="width:100%" href="#/">Volver al inicio</a><a class="btn" style="width:100%" href="#/e/${d.id}">Volver a la ficha</a></div>`;
+    setTabs(null); scrollTo(0, 0);
+  } catch (e) { msg.textContent = "No se pudo enviar: " + errTxt(e) + ". Busca cobertura y vuelve a pulsar."; b.disabled = false; }
+}
+
+// ---------- PLANOS ----------
+let nuevas = [];
+async function vPlanos(d){
+  setTabs(d, "pla");
+  app.innerHTML = fhdr(d) + `<div class="pad" id="plbox"><p class="muted">Cargando…</p></div>`;
+  const box = $("plbox");
+  if (!SB) { box.innerHTML = `<div class="warn"><b>Todavía sin conectar.</b> Planos compartidos y envío al parque se activan más adelante, con correo autorizado.</div>`; return; }
+  if (!ses) { box.innerHTML = loginHtml("pl", "Los planos solo los ve la dotación autorizada."); return; }
+  if (!miembro()) { box.innerHTML = noAut(); return; }
+  let rows, off = false;
+  const { data, error } = await SB.from("planos").select("id,titulo,tipo,nota,archivos,estado,motivo,creado,autor_email,validado_en").eq("empresa", d.id).order("creado", { ascending: false });
+  if (!$("plbox")) return;
+  if (error) { off = true; rows = ls.get("plist:" + d.id, []); } else { rows = data; ls.set("plist:" + d.id, rows.filter(r => r.estado === "validado")); }
+  box.innerHTML = `${off ? `<div class="warn">Sin cobertura: planos guardados en este móvil.</div>` : ""}
+  ${rows.length ? rows.map(r => `<div class="ent" style="${r.estado === "pendiente" ? "border:2px dashed #f2a516" : ""}"><span style="flex:1"><b>${esc(r.titulo)} ${r.estado !== "validado" ? `<span class="est ${r.estado === "rechazado" ? "r" : "p"}">${r.estado.toUpperCase()}</span>` : ""}</b><span class="s">${esc(r.tipo || "")} · ${r.archivos.length} pág.${r.motivo ? " · Motivo: " + esc(r.motivo) : ""}</span></span>
+    <button class="btn blu sm" data-act="ver" data-v='${esc(JSON.stringify({t: r.titulo, a: r.archivos}))}'>Ver</button></div>`).join("") : `<div class="card muted">${off ? "No hay planos guardados en este móvil." : "Este centro todavía no tiene planos."}</div>`}
+  <button class="btn out-blu" style="border-style:dashed" data-act="plnuevo">+ Añadir plano</button><div id="plform"></div>
+  <p class="muted" style="margin:0">Se guardan en el móvil al abrirlos: se ven sin cobertura. Solo con permiso del centro y para emergencias.</p>`;
+  if (!off) rows.filter(r => r.estado === "validado").forEach(r => r.archivos.forEach(p => blobDe(p).catch(() => {})));
+}
+function formPlano(){
+  nuevas = [];
+  $("plform").innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:10px"><b style="font-size:18px">Añadir plano</b>
+  <div class="row2"><label class="btn blu" for="plcam">${svg("cam", "#fff")} Cámara</label><label class="btn" for="plfil">Subir PDF o foto</label></div>
+  <input type="file" id="plcam" data-pl="1" accept="image/*" capture="environment" hidden><input type="file" id="plfil" data-pl="1" accept="image/*,application/pdf" multiple hidden>
+  <span class="muted">Una foto por página, de frente y con buena luz.</span><div class="ph" id="plth"></div>
+  <div class="fld"><label for="pltit">Título</label><input id="pltit" placeholder="Planta baja, salidas"></div>
+  <div class="fld"><label for="pltip">Tipo</label><select id="pltip"><option>Planta y sectores</option><option>Cubierta y fotovoltaica</option><option>Instalaciones PCI y cortes</option><option>Almacén de químicos</option><option>Evacuación</option><option>Otro</option></select></div>
+  <div class="fld"><label for="plnot">Nota (opcional)</label><input id="plnot"></div>
+  <button class="btn grn" data-act="plsend">Enviar para validar</button><span class="muted" id="plmsg">Llega al parque como pendiente.</span></div>`;
+  $("plform").scrollIntoView({behavior: "smooth", block: "start"});
+}
+const pintaNuevas = () => { $("plth").innerHTML = nuevas.map((n, i) => `<span>${n.pdf ? `<span style="display:flex;width:72px;height:72px;align-items:center;justify-content:center;border:1px solid #d6dbe0;border-radius:8px;font-weight:800">PDF</span>` : `<img src="${n.url}" alt="Página ${i + 1}">`}<button type="button" data-act="plquita" data-i="${i}" aria-label="Quitar">✕</button></span>`).join(""); };
+async function enviarPlano(b){
+  const d = RDp, msg = $("plmsg"), tit = $("pltit").value.trim();
+  if (!nuevas.length) { msg.textContent = "Añade al menos una página."; return; }
+  if (!tit) { msg.textContent = "Ponle un título."; return; }
+  b.disabled = true;
+  try {
+    const id = crypto.randomUUID(), paths = [];
+    for (let i = 0; i < nuevas.length; i++) {
+      msg.textContent = `Subiendo página ${i + 1} de ${nuevas.length}…`;
+      const n = nuevas[i], blob = n.pdf ? n.file : await shrink(n.file, 2600, 0.86), ext = n.pdf ? "pdf" : "jpg";
+      const p = `planos/${uid()}/${id}/p${i + 1}.${ext}`;
+      const { error } = await SB.storage.from(BUCKET).upload(p, blob, { contentType: n.pdf ? "application/pdf" : "image/jpeg" });
+      if (error) throw error; paths.push(p);
+    }
+    const { error } = await SB.from("planos").insert({ id, empresa: d.id, titulo: tit, tipo: $("pltip").value, nota: $("plnot").value.trim() || null, archivos: paths });
+    if (error) throw error;
+    avisa("planos", id, d.name); toast("Plano enviado"); vPlanos(d);
+  } catch (e) { msg.textContent = "No se pudo enviar: " + errTxt(e); b.disabled = false; }
+}
+let RDp = null;
+function visor(t, archivos){
+  const v = document.createElement("div"); v.className = "vis"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Plano " + t);
+  v.innerHTML = `<header><b>${esc(t)}</b><span id="vpg"></span><button id="vcl" style="min-height:44px;padding:0 14px">✕ Cerrar</button></header><div class="sc" id="vsc"><p style="padding:16px">Cargando…</p></div>
+  <footer><button id="vmn" aria-label="Alejar">−</button><button id="vmx" aria-label="Acercar">+</button><button id="vrt">Girar</button><button id="vnx">Pág. ›</button></footer>`;
+  document.body.appendChild(v); document.body.style.overflow = "hidden";
+  let pg = 0, z = 1, rot = 0, fit = null; const urls = [];
+  v.querySelector("#vcl").onclick = () => { v.remove(); document.body.style.overflow = ""; urls.forEach(u => URL.revokeObjectURL(u)); };
+  const pinta = async () => {
+    const sc = v.querySelector("#vsc"), p = archivos[pg]; v.querySelector("#vpg").textContent = `${pg + 1} de ${archivos.length}`;
+    let b; try { b = await blobDe(p); } catch (e) { sc.innerHTML = `<p style="padding:16px">No disponible sin cobertura.</p>`; return; }
+    const u = URL.createObjectURL(b); urls.push(u);
+    if (/\.pdf$/i.test(p)) { sc.innerHTML = `<div style="padding:16px"><p>Es un PDF.</p><a class="btn blu" href="${u}" target="_blank" rel="noopener">Abrir PDF</a></div>`; fit = null; return; }
+    sc.innerHTML = `<img alt="Página ${pg + 1}" src="${u}">`; const im = sc.querySelector("img");
+    fit = () => { const W = sc.clientWidth; im.style.width = (W * z) + "px"; im.style.transform = `rotate(${rot}deg)`; im.style.margin = rot % 180 ? `${W * z * 0.2}px auto` : "0 auto"; };
+    im.onload = fit; fit();
+  };
+  v.querySelector("#vmx").onclick = () => { z = Math.min(5, z + 0.5); fit && fit(); };
+  v.querySelector("#vmn").onclick = () => { z = Math.max(1, z - 0.5); fit && fit(); };
+  v.querySelector("#vrt").onclick = () => { rot = (rot + 90) % 360; fit && fit(); };
+  v.querySelector("#vnx").onclick = () => { pg = (pg + 1) % archivos.length; z = 1; rot = 0; pinta(); };
+  if (archivos.length < 2) v.querySelector("#vnx").disabled = true;
+  pinta();
+}
+
+// ---------- GUÍA DE ACTUACIÓN ----------
+const gcard = (col, t, l) => `<div class="gb" style="--c:${col}"><div class="gh"><b>${t}</b></div>${ul(l)}</div>`;
+const BORR = `<div class="alert"><b>Borrador sin validar.</b> No es un procedimiento del CEIS-Rioja. Revísalo antes de que lo use nadie.</div>`;
+const gtiles = id => `<div class="gg">${Object.entries(GUIAM).map(([k, g]) => `<a class="gt" style="--c:${g.c}" href="#/guia/${k}${id ? "/" + id : ""}"><b>${g.t}</b><span>${g.s}</span></a>`).join("")}</div>`;
+const PLANTA = `<div class="card"><svg viewBox="0 0 340 178" width="100%" role="img" aria-label="Esquema de planta: del sector con fuego se pasa al sector de al lado, detrás de la puerta cortafuegos">
+<rect x="2" y="2" width="336" height="150" fill="#fff" stroke="#0b1f3a" stroke-width="3"/><rect x="4" y="4" width="166" height="146" fill="#fdeceb"/><rect x="172" y="4" width="164" height="146" fill="#e8f3e9"/>
+${[0,1,2,3,4,5].map(i => `<rect x="${3 + i * 55.8}" y="3" width="55.8" height="48" fill="${i === 1 ? "#c62828" : "none"}" stroke="#0b1f3a"/><rect x="${3 + i * 55.8}" y="103" width="55.8" height="48" fill="none" stroke="#0b1f3a"/>`).join("")}
+<path d="M170 51v52" stroke="#0b1f3a" stroke-width="6"/><path d="M60 77h200" stroke="#2e7d32" stroke-width="5"/><path d="M252 67l14 10-14 10" fill="none" stroke="#2e7d32" stroke-width="5"/>
+<g font-family="Inter,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#0b1f3a"><text x="87" y="32" fill="#fff">Fuego</text><text x="31" y="32">2.º</text><text x="143" y="32">2.º</text><text x="87" y="132">2.º</text><text x="31" y="132">3.º</text><text x="143" y="132">3.º</text><rect x="200" y="117" width="108" height="22" rx="4" fill="#fff" stroke="#2e7d32"/><text x="254" y="133">Aquí esperan</text><text x="170" y="171">Puerta cortafuegos: cerrada tras cada paso</text></g></svg></div>`;
+function vGuia(k, id){
+  setTabs(null);
+  const d = id && byId(id), g = GUIAM[k];
+  if (!g) { app.innerHTML = hdr("Guía: incendio en residencias", ["#/", "Inicio"], "", "Mayores y centros de día") + `<div class="pad">${gtiles("")}${BORR}<p class="muted" style="margin:0">Para colegios, las pautas están en cada ficha, en la pestaña Intervención.</p></div>`; return; }
+  app.innerHTML = hdr(g.t, d ? [`#/e/${d.id}/int`, d.name] : ["#/guia", "Guía"], "", g.s) + `<div class="pad">
+  ${g.svg ? PLANTA : ""}${g.calc ? `<div class="card calc"><label>Residentes que mover en esa zona <output id="o_n"></output><input type="range" id="c_n" min="1" max="40" value="10"></label>
+  <label>Parejas moviendo a la vez <output id="o_p"></output><input type="range" id="c_p" min="1" max="6" value="1"></label></div><div class="gres" aria-live="polite"><b id="c_r"></b><span id="c_t"></span></div>` : ""}
+  ${g.b.map(x => gcard(...x)).join("")}
+  <div class="card src"><b>De dónde sale</b>${g.f.map(f => `<a href="${F[f][1]}" target="_blank" rel="noopener">${esc(F[f][0])}</a>`).join("")}<p class="muted" style="margin:6px 0 0">${esc(g.p)}</p></div>${BORR}</div>`;
+  if (g.calc) { const go = () => { const n = +$("c_n").value, p = +$("c_p").value, m = Math.ceil(n / p) * 2.5; $("o_n").textContent = n; $("o_p").textContent = p; $("c_r").textContent = "Unos " + nf(m) + " min";
+    $("c_t").textContent = m > 10 ? "Más de lo que tarda en llegar el segundo parque (unos 10 min). Cierra puertas y prioriza las habitaciones pegadas al fuego." : "Cabe antes de que llegue el segundo parque (unos 10 min), si no hay humo en el pasillo."; };
+    $("c_n").addEventListener("input", go); $("c_p").addEventListener("input", go); go(); }
+}
+function vIntM(d){
+  const R0 = d.t === "R", H = d.t === "H";
+  app.innerHTML = fhdr(d) + `<div class="pad">
+  <div class="risk ${semCls(d.sem)}"><b>${d.n ? nf(d.n) + " plazas" : SEML[d.sem]}</b><span>${semx(d)}</span></div>
+  ${H ? gcard("#c62828", "Fuego en un hogar de mayores", ["Se evacua entero, como un local público: a la calle, por la salida más lejana al fuego.", "Hay bastones, andadores y alguna silla. Un bombero en la salida, para que no se atasque.", "Revisa aseos, bar, cocina, biblioteca y peluquería.", "No hay lista de presentes. Pregunta a quien lleva el bar o la actividad."])
+  : gcard("#c62828", "Los primeros minutos", ["<b>Saca a quien esté en la habitación que arde y cierra la puerta.</b> Así el humo no llega al resto.", "Pregunta qué habitación, quién falta y cuántos cuidadores hay.", "No vacíes el edificio: mueve solo esa zona al sector de al lado.", "Mete la manguera por otra entrada, para no dejar abierta la puerta cortafuegos.", R0 ? "De noche, pide desde el primer aviso el segundo parque y ambulancias." : "Es de día: hay personal, pero también cocina, transporte y visitas."])}
+  ${H ? "" : `<b class="h2">Guía completa</b>${gtiles(d.id)}`}${BORR}</div>`;
+}
+
+// ---------- MIS REVISIONES / VALIDAR ----------
+async function vMis(){
+  setTabs(null);
+  app.innerHTML = hdr(admin() ? "Revisiones y validación" : "Mis revisiones", ["#/", "Inicio"], "blu") + `<div class="pad" id="mis"><p class="muted">Cargando…</p></div>`;
+  const box = $("mis");
+  const pend = pendientes();
+  const loc = pend.length ? `<b class="h2">Sin enviar en este aparato</b>${pend.map(d => `<a class="alert" href="#/e/${d.id}/r/fin" style="display:block"><b>${esc(d.name)}</b> · Pulsa para enviarla</a>`).join("")}` : "";
+  if (!SB) { box.innerHTML = loc + `<div class="warn"><b>Todavía sin conectar.</b> Planos compartidos y envío al parque se activan más adelante, con correo autorizado.</div>`; return; }
+  if (!ses) { box.innerHTML = loc + loginHtml("pq"); return; }
+  if (!miembro()) { box.innerHTML = loc + noAut(); return; }
+  const top = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="color:#2e7d32">● Conectado</b><br><span class="muted">${esc(ses.user.email)} · ${admin() ? "administrador" : "dotación"}</span></span><button class="btn sm" data-act="out">Salir</button></div>`;
+  if (!admin()) {
+    const [r1, r2] = await Promise.all([SB.from("revisiones").select("id,empresa,estado,motivo,creado").eq("autor", uid()).order("creado", { ascending: false }).limit(50), SB.from("planos").select("id,empresa,titulo,estado,motivo,creado").eq("autor", uid()).order("creado", { ascending: false }).limit(50)]);
+    const it = [...(r1.data || []).map(x => ({...x, k: "Revisión"})), ...(r2.data || []).map(x => ({...x, k: "Plano · " + x.titulo}))].sort((a, b) => b.creado < a.creado ? -1 : 1);
+    box.innerHTML = top + loc + `<b class="h2">Enviadas</b>` + (it.map(x => `<div class="card"><b>${esc((byId(x.empresa) || {name: x.empresa}).name)}</b> <span class="est ${x.estado.startsWith("valid") ? "v" : x.estado.startsWith("rech") ? "r" : "p"}">${x.estado.toUpperCase()}</span><br><span class="muted">${esc(x.k)} · ${fdate(x.creado)}</span>${x.motivo ? `<br><b>Motivo:</b> ${esc(x.motivo)}` : ""}</div>`).join("") || `<p class="muted">Todavía no has enviado nada.</p>`);
+    return;
+  }
+  const [rv, pl, au] = await Promise.all([SB.from("revisiones").select("id,empresa,grupo,resumen,fotos,creado,autor_email").eq("estado", "pendiente").order("creado"), SB.from("planos").select("id,empresa,titulo,tipo,nota,archivos,creado,autor_email").eq("estado", "pendiente").order("creado"), SB.from("autorizados").select("email,rol").order("rol").order("email")]);
+  FOTOS = {}; (rv.data || []).forEach(r => FOTOS[r.id] = r.fotos);
+  const mot = id => `<div class="fld"><label for="mo_${id}">Motivo si rechazas</label><input id="mo_${id}" placeholder="Falta indicar dónde está el hidrante"></div>`;
+  const nm = id => esc((byId(id) || {name: id}).name);
+  box.innerHTML = top + loc + `<b class="h2">Revisiones pendientes (${(rv.data || []).length})</b>` +
+   ((rv.data || []).map(r => { const s = r.resumen || {}; return `<div class="card" id="c_${r.id}" style="display:flex;flex-direction:column;gap:8px;border:2px dashed #f2a516"><b style="font-size:18px">${nm(r.empresa)}</b><span class="muted">${esc(r.grupo || "")} · ${fdate(r.creado)} · ${esc(r.autor_email)}</span><span>${s.si || 0} tiene · <b style="color:#c62828">${s.no || 0} falta</b> · ${s.na || 0} no aplica · ${r.fotos.length} fotos</span>
+     <details><summary style="font-weight:700;color:#1a5c8a;cursor:pointer">Ver informe</summary><pre class="rp">${esc(s.texto || "")}</pre><button class="btn sm" data-act="fotos" data-id="${r.id}" style="margin-top:8px">Ver fotos</button><div class="ph" id="th_${r.id}" style="margin-top:8px"></div></details>
+     ${mot(r.id)}<div class="row2"><button class="btn grn" data-act="val" data-t="revisiones" data-id="${r.id}">Validar</button><button class="btn" style="border-color:#c62828;color:#c62828" data-act="rech" data-t="revisiones" data-id="${r.id}">Rechazar</button></div></div>`; }).join("") || `<p class="muted">Nada pendiente.</p>`) +
+   `<b class="h2">Planos pendientes (${(pl.data || []).length})</b>` +
+   ((pl.data || []).map(r => `<div class="card" id="c_${r.id}" style="display:flex;flex-direction:column;gap:8px;border:2px dashed #f2a516"><b style="font-size:18px">${nm(r.empresa)} · ${esc(r.titulo)}</b><span class="muted">${esc(r.tipo || "")} · ${r.archivos.length} pág. · ${fdate(r.creado)} · ${esc(r.autor_email)}</span>${r.nota ? `<span>${esc(r.nota)}</span>` : ""}
+     <button class="btn sm" data-act="ver" data-v='${esc(JSON.stringify({t: r.titulo, a: r.archivos}))}'>Ver plano</button>${mot(r.id)}<div class="row2"><button class="btn grn" data-act="val" data-t="planos" data-id="${r.id}">Validar</button><button class="btn" style="border-color:#c62828;color:#c62828" data-act="rech" data-t="planos" data-id="${r.id}">Rechazar</button></div></div>`).join("") || `<p class="muted">Nada pendiente.</p>`) +
+   `<details class="card"><summary>Correos autorizados (${(au.data || []).length})</summary>${(au.data || []).map(a => `<p style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0"><span>${esc(a.email)}<br><span class="muted">${a.rol === "admin" ? "administrador" : "dotación"}</span></span>${a.email !== perfil.email ? `<button class="btn sm" data-act="baja" data-e="${esc(a.email)}">Quitar</button>` : ""}</p>`).join("")}
+   <div class="fld"><label for="nmail">Añadir correo</label><input id="nmail" type="email" inputmode="email" placeholder="bombero@gmail.com"></div>
+   <div class="fld" style="margin-top:8px"><label for="nrol">Rol</label><select id="nrol"><option value="dotacion">Dotación</option><option value="admin">Administrador</option></select></div>
+   <button class="btn blu" style="margin-top:10px;width:100%" data-act="alta">Dar de alta</button><p class="muted" id="amsg"></p></details>`;
+}
+
+// ---------- eventos ----------
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act;
+  if (a === "mark") { const id = b.dataset.i, v = Object.assign({}, R.st[id] || {}); v.s = v.s === b.dataset.s ? "" : b.dataset.s; v.t = Date.now(); R.st[id] = v; revSave(RD.id, R);
+    const it = $("it_" + id); it.className = "it " + (v.s || ""); it.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === v.s)); return; }
+  if (a === "rmph") { const id = b.dataset.i, v = Object.assign({}, R.st[id] || {}); v.p = (v.p || []).filter(p => p.id !== b.dataset.p); v.t = Date.now(); R.st[id] = v; revSave(RD.id, R); idbDel(b.dataset.p); paintPh(id); return; }
+  if (a === "send") return enviar(b);
+  if (a === "kind") { KD = b.dataset.m; ls.set("kind", KD); return vHome(); }
+  if (a === "muni") { MU = b.dataset.m; try { LSP.setItem("muni_c_baja", JSON.stringify(MU)); } catch (x) {} return vHome(); }
+  if (a === "rep") { const p = $("rep"); p.hidden = !p.hidden; p.textContent = report(RD, R); return; }
+  if (a === "share") { const txt = report(RD, R); try { if (navigator.share) await navigator.share({title: "Revisión " + RD.name, text: txt}); else location.href = "https://wa.me/?text=" + encodeURIComponent(txt); } catch (x) {} return; }
+  if (a === "clr") { if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = "Pulsa otra vez para borrarla del móvil"; return; }
+    Object.values(R.st).forEach(v => (v.p || []).forEach(p => idbDel(p.id))); R = { st: {}, mt: {} }; revSave(RD.id, R); LSP.removeItem("sent:" + RD.id); location.hash = `#/e/${RD.id}/r/0`; return; }
+  if (a === "otp" || a === "ver") {
+    const k = b.dataset.k, msg = $("lmsg_" + k), em = ($("lm_" + k).value || "").trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = "Escribe un correo válido."; return; }
+    b.disabled = true;
+    try {
+      if (a === "otp") { msg.textContent = "Enviando…"; const { error } = await SB.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } }); if (error) throw error;
+        $("lc_" + k).style.display = "flex"; msg.textContent = "Mira tu correo (y la carpeta Spam) y escribe el código."; ls.set("nb_mail", em); }
+      else { const tk = ($("lt_" + k).value || "").replace(/\D/g, ""); if (tk.length < 6) { msg.textContent = "El código tiene 6 cifras o más."; b.disabled = false; return; }
+        msg.textContent = "Comprobando…"; const { error } = await SB.auth.verifyOtp({ email: em, token: tk, type: "email" }); if (error) throw error; await cargaPerfil(); render(); return; }
+    } catch (x) { msg.textContent = "No se pudo: " + errTxt(x); }
+    b.disabled = false; return;
+  }
+  if (a === "out") { await SB.auth.signOut(); ses = null; perfil = null; render(); return; }
+  if (a === "fotos") { const id = b.dataset.id, th = $("th_" + id); th.textContent = "Cargando…"; const out = [];
+    for (const p of (FOTOS[id] || [])) { try { const bl = await blobDe(p), u = URL.createObjectURL(bl); out.push(`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Foto"></a>`); } catch (x) {} }
+    th.innerHTML = out.join("") || "Sin fotos."; return; }
+  if (a === "ver") { const o = JSON.parse(b.dataset.v); return visor(o.t, o.a); }
+  if (a === "plnuevo") return formPlano();
+  if (a === "plquita") { nuevas.splice(+b.dataset.i, 1); return pintaNuevas(); }
+  if (a === "plsend") return enviarPlano(b);
+  if (a === "val" || a === "rech") {
+    const ok = a === "val", t = b.dataset.t, id = b.dataset.id, c = $("c_" + id), mo = ($("mo_" + id) || {}).value || "";
+    if (!ok && !mo.trim()) { $("mo_" + id).focus(); $("mo_" + id).placeholder = "Escribe aquí el motivo"; return; }
+    b.disabled = true;
+    const est = t === "planos" ? (ok ? "validado" : "rechazado") : (ok ? "validada" : "rechazada");
+    const { error } = await SB.from(t).update({ estado: est, motivo: ok ? null : mo.trim(), validado_por: perfil.email, validado_en: new Date().toISOString() }).eq("id", id);
+    if (error) { b.disabled = false; toast("No se pudo: " + errTxt(error)); return; }
+    c.style.border = "0"; c.className = ok ? "ok" : "alert"; c.innerHTML = `<b>${ok ? "Validado" : "Rechazado"}.</b>`; return;
+  }
+  if (a === "alta") { const em = ($("nmail").value || "").trim().toLowerCase(), m = $("amsg");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = "Correo no válido."; return; }
+    const { error } = await SB.from("autorizados").insert({ email: em, rol: $("nrol").value }); if (error) { m.textContent = "No se pudo: " + errTxt(error); return; }
+    toast("Dado de alta"); return vMis(); }
+  if (a === "baja") { if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; return; } await SB.from("autorizados").delete().eq("email", b.dataset.e); toast("Quitado"); return vMis(); }
+});
+document.addEventListener("input", e => {
+  const el = e.target; if (!R || !RD) return;
+  if (el.dataset.d) { const id = el.dataset.d; R.st[id] = Object.assign({}, R.st[id] || {}, { d: el.value, t: Date.now() }); revSave(RD.id, R); }
+  else if (el.dataset.m) { R.mt[el.dataset.m] = el.value; touch(); }
+});
+document.addEventListener("change", async e => {
+  const el = e.target;
+  if (el.dataset.f && el.files && el.files.length && R) {
+    const id = el.dataset.f, files = [...el.files]; el.value = "";
+    for (const f of files) { const bl = await shrink(f); const k = RD.id + ":" + id + ":" + Date.now() + Math.random().toString(36).slice(2, 6); await idbPut(k, bl);
+      const v = Object.assign({}, R.st[id] || {}); v.p = (v.p || []).concat([{ id: k, t: Date.now() }]); v.t = Date.now(); R.st[id] = v; revSave(RD.id, R); }
+    paintPh(id); toast("Foto guardada"); return;
+  }
+  if (el.dataset.pl && el.files && el.files.length) { [...el.files].forEach(f => nuevas.push({ file: f, pdf: f.type === "application/pdf", url: URL.createObjectURL(f) })); el.value = ""; pintaNuevas(); }
+});
+
+// ---------- rutas ----------
+let lastHash = "";
+function render(){
+  const h = location.hash.replace(/^#\/?/, ""), p = h.split("/");
+  if (h && h !== "mis" && h !== "guia" && !h.includes("/") && !h.includes("=")) { location.replace("#/" + (byId(h) ? "e/" + h : "")); return; }
+  if (/access_token=/.test(h)) { history.replaceState(null, "", location.pathname + "#/"); return render(); }
+  const same = h === lastHash; lastHash = h;
+  R = null; RD = null;
+  document.body.className = ((p[0] === "z" && ZS[p[1]]) || (p[0] === "e" && byId(p[1])) || p[0] === "mis" || p[0] === "guia") ? "th-hib" : "th-azul";
+  if (p[0] === "z" && ZS[p[1]]) vZona(p[1], p[2]);
+  else if (p[0] === "e" && byId(p[1])) { const d = byId(p[1]); if (p[2] === "r") { vRev(d, p[3]); } else { if (p[2] === "planos") RDp = d; ficha(d, p[2], p[3]); } }
+  else if (p[0] === "guia") vGuia(p[1], p[2]);
+  else if (p[0] === "mis") vMis();
+  else vHome();
+  if (!same) scrollTo(0, 0);
+}
+addEventListener("hashchange", render);
+render();
+cargaPerfil().then(() => { if (ses) render(); });
+})();
+
+
+</script><script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body></html>
