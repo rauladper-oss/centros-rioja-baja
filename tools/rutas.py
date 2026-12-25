@@ -43,16 +43,16 @@ def candidatos(main):
         i = int(len(t) * f); a, b = t[max(0, i - 4)], t[min(len(t) - 1, i + 4)]; k = 111320 * math.cos(math.radians(a[0]))
         dy, dx = (b[0] - a[0]) * 111320, (b[1] - a[1]) * k; h = math.hypot(dx, dy) or 1
         return (t[i][0] + d * dx / h / 111320, t[i][1] - d * dy / h / k)
-    for d in (max(150, L * .1), max(300, L * .25)):
+    for d in (max(150, L * .1), max(300, L * .25), max(500, L * .4)):
         for s in (1, -1):
-            out += [[lado(.5, s * d)], [lado(.2, s * d), lado(.8, s * d)]]
+            out += [[lado(.5, s * d)], [lado(.2, s * d), lado(.8, s * d)], [lado(.3, s * d)], [lado(.7, s * d)]]
     return out
 def elige(o, d, ruta):
     """ruta(puntos, alternativas) -> [(segundos, metros, [(lat, lon)...])]"""
     r = ruta([o, d], True)
     if not r: return None
     pr = r[0]; ops = list(r[1:])
-    tope = pr[0] * 1.8 + 180
+    tope = min(pr[0] * 1.5 + 180, pr[0] + 900)   # nunca más de 15 min extra
     def vale(x): return x[0] <= tope and x[1] > 0 and vuelve(x[2]) < .06 and comun(x[2], pr[2]) <= MAXCOMUN
     ops = [x for x in ops if vale(x)]
     if not ops:
@@ -94,11 +94,15 @@ def main():
     inv = json.load(open("tools/centros.json")); geo = json.load(open("tools/coords.json")) if os.path.exists("tools/coords.json") else {}
     # edificios de OSM: centros docentes y residencias
     osm = []
-    q = '[out:json][timeout:120];(nwr["amenity"~"^(school|kindergarten|college|nursing_home|social_facility|social_centre|community_centre)$"](41.9,-3.2,42.7,-1.6););out center tags;'
+    q = '[out:json][timeout:120];(nwr["amenity"~"^(school|kindergarten|college|nursing_home|social_facility|social_centre|community_centre)$"](41.9,-3.2,42.7,-1.6);node["place"~"^(city|town|village|hamlet)$"](41.9,-3.2,42.7,-1.6););out center tags;'
     try:
         r = S.post("https://overpass-api.de/api/interpreter", data={"data": q}, timeout=180); osm = [(e.get("lat") or e["center"]["lat"], e.get("lon") or e["center"]["lon"], e["tags"]) for e in r.json()["elements"] if "tags" in e]
     except Exception as e: print("overpass", e)
-    print("edificios OSM", len(osm)); pueblos = {}
+    nuc = {nz(x[2]["name"]): x for x in osm if "place" in x[2] and "name" in x[2]}; osm = [x for x in osm if "amenity" in x[2]]
+    print("edificios OSM", len(osm), "pueblos", len(nuc)); pueblos = {}
+    assert len(osm) > 50 and len(nuc) > 50, "Overpass no ha respondido: se repite más tarde"
+    FIJO = {"parque_calahorra": [42.2948985, -1.9950405, "ya usado en la app de empresas"]}
+    geo = {k: v for k, v in geo.items() if k.startswith("parque_")}; geo.update({k: v for k, v in FIJO.items() if k.split("_")[1] in inv["parques"]})
     for k, n in inv["parques"].items():
         if "parque_" + k in geo: continue
         fire = nomi(q="parque de bomberos " + {"najera": "Nájera", "haro": "Haro", "arnedo": "Arnedo", "calahorra": "Calahorra"}[k])
@@ -107,7 +111,7 @@ def main():
         if r: geo["parque_" + k] = [r[0][0], r[0][1], "OSM " + r[0][2]["display_name"][:60]]
     for c in inv["centros"]:
         if c["id"] in geo: continue
-        if c["loc"] not in pueblos: pueblos[c["loc"]] = (nomi(q=c["loc"] + ", La Rioja") or [None])[0]
+        if c["loc"] not in pueblos: pueblos[c["loc"]] = nuc.get(nz(c["loc"])) or next((x for n, x in nuc.items() if n.startswith(nz(c["loc"]))), None) or (nomi(q=c["loc"] + ", La Rioja") or [None])[0]
         p = pueblos[c["loc"]]
         if not p: continue
         near = lambda l: [x for x in l if m(x, p) < 3500]
@@ -116,20 +120,29 @@ def main():
         cand = [x for x in near(osm) if x[2]["amenity"] in am]
         hit = [x for x in cand if w and w <= set(nz(x[2].get("name", "")).split())]
         if hit: best = [*hit[0][:2], "edificio"]
-        elif c["name"].startswith("CRA") and len(cand) == 1: best = [*cand[0][:2], "edificio"]
+        elif c["name"].startswith("CRA"):
+            cc = [x for x in cand if m(x, p) < 900]
+            if len(cc) == 1: best = [*cc[0][:2], "edificio"]
         if not best and c["dir"]:
             calle = re.sub(r"\b(C/|s/n|bis)|,?\s*\d+ª planta", "", c["dir"]).strip(" ,").replace("Avda.", "Avenida").replace("Ctra.", "Carretera")
             r = near(nomi(q=f"{calle}, {c['loc']}")) or near(nomi(q=f"{re.sub(r',.*', '', calle)}, {c['loc']}"))
             if r: best = [r[0][0], r[0][1], "portal" if r[0][2].get("type") == "house" or r[0][2].get("addresstype") in ("building", "place", "amenity") else "calle"]
         geo[c["id"]] = best or [p[0], p[1], "pueblo"]
+    # misma dirección en la guía, mismo punto: vale el mejor situado
+    orden = ["edificio", "portal", "calle", "pueblo"]
+    for c in inv["centros"]:
+        ig = [geo[x["id"]] for x in inv["centros"] if c["dir"] and (x["loc"], x["dir"]) == (c["loc"], c["dir"]) and x["id"] in geo]
+        if ig: geo[c["id"]] = min(ig, key=lambda v: orden.index(v[2]))
     json.dump(geo, open("tools/coords.json", "w"), ensure_ascii=False, indent=0)
-    out = json.load(open("rutas.json")) if os.path.exists("rutas.json") else {}
+    out, hecho = {}, {}
     for c in inv["centros"]:
         g = geo.get(c["id"])
         for k in inv["parques"]:
             o = geo.get("parque_" + k); key = c["id"] + "|" + k
-            if key in out or not g or not o: continue
-            r = elige(tuple(o[:2]), tuple(g[:2]), ruta)
+            if not g or not o: continue
+            ck = (k, round(g[0], 5), round(g[1], 5))
+            if ck not in hecho: hecho[ck] = elige(tuple(o[:2]), tuple(g[:2]), ruta)
+            r = hecho[ck]
             if r: out[key] = {**r, "pos": g[2]}
         json.dump(out, open("rutas.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("rutas", len(out), "con alternativa", sum("alt" in v for v in out.values()))
