@@ -99,10 +99,10 @@ def main():
     for n in range(12):
         if osm: break
         try:
-            r = S.post("https://overpass-api.de/api/interpreter", data={"data": q}, timeout=180); print("overpass", n, r.status_code, r.text[:80].replace("\n", " "))
+            r = S.post(["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"][n % 3], data={"data": q}, timeout=180); print("overpass", n, r.status_code, r.text[:80].replace("\n", " "))
             osm = [(e.get("lat") or e["center"]["lat"], e.get("lon") or e["center"]["lon"], {k: v for k, v in e["tags"].items() if k in ("name", "amenity", "place")}) for e in r.json()["elements"] if "tags" in e]
         except Exception as e: print("overpass", n, repr(e)[:90])
-        if not osm: time.sleep(60)
+        if not osm: time.sleep(20)
     json.dump(osm, open("tools/osm.json", "w"), ensure_ascii=False)
     nuc = {nz(x[2]["name"]): x for x in osm if "place" in x[2] and "name" in x[2]}; osm = [x for x in osm if "amenity" in x[2]]
     print("edificios OSM", len(osm), "pueblos", len(nuc)); pueblos = {}
@@ -125,6 +125,7 @@ def main():
         am = {"I": ("kindergarten",), "P": ("school",), "M": ("school",), "S": ("school", "college"), "R": ("nursing_home", "social_facility"), "D": ("social_facility", "social_centre"), "H": ("social_centre", "community_centre", "social_facility")}[c["t"]]
         cand = [x for x in near(osm) if x[2]["amenity"] in am]
         hit = [x for x in cand if w and w <= set(nz(x[2].get("name", "")).split())]
+        if c["name"].startswith("CRA"): hit = [x for x in hit if m(x, p) < 900]   # el mismo nombre se repite en varios pueblos
         if hit: best = [*hit[0][:2], "edificio"]
         elif c["name"].startswith("CRA"):
             cc = [x for x in cand if m(x, p) < 900]
@@ -141,6 +142,13 @@ def main():
         if ig: geo[c["id"]] = min(ig, key=lambda v: orden.index(v[2]))
     json.dump(geo, open("tools/coords.json", "w"), ensure_ascii=False, indent=0)
     out, hecho = {}, {}
+    # lo ya calculado se aprovecha si el centro no se ha movido
+    try:
+        va, vg = json.load(open("rutas.json")), json.loads(os.popen("git show HEAD:tools/coords.json").read())
+        for ky, v in va.items():
+            i, k = ky.split("|"); q = vg[i]
+            if vg["parque_" + k][:2] == geo["parque_" + k][:2]: hecho[(k, round(q[0], 5), round(q[1], 5))] = v
+    except Exception as e: print("sin cálculos previos", repr(e)[:80])
     for c in inv["centros"]:
         g = geo.get(c["id"])
         for k in inv["parques"]:
