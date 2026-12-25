@@ -95,9 +95,13 @@ def main():
     # edificios de OSM: centros docentes y residencias
     osm = []
     q = '[out:json][timeout:120];(nwr["amenity"~"^(school|kindergarten|college|nursing_home|social_facility|social_centre|community_centre)$"](41.9,-3.2,42.7,-1.6);node["place"~"^(city|town|village|hamlet)$"](41.9,-3.2,42.7,-1.6););out center tags;'
-    try:
-        r = S.post("https://overpass-api.de/api/interpreter", data={"data": q}, timeout=180); osm = [(e.get("lat") or e["center"]["lat"], e.get("lon") or e["center"]["lon"], e["tags"]) for e in r.json()["elements"] if "tags" in e]
-    except Exception as e: print("overpass", e)
+    for n in range(8):
+        try:
+            r = S.post("https://overpass-api.de/api/interpreter", data={"data": q}, timeout=180)
+            osm = [(e.get("lat") or e["center"]["lat"], e.get("lon") or e["center"]["lon"], e["tags"]) for e in r.json()["elements"] if "tags" in e]
+            if osm: break
+        except Exception as e: print("overpass", n, repr(e)[:90])
+        time.sleep(45)
     nuc = {nz(x[2]["name"]): x for x in osm if "place" in x[2] and "name" in x[2]}; osm = [x for x in osm if "amenity" in x[2]]
     print("edificios OSM", len(osm), "pueblos", len(nuc)); pueblos = {}
     assert len(osm) > 50 and len(nuc) > 50, "Overpass no ha respondido: se repite más tarde"
