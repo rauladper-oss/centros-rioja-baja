@@ -1,0 +1,26 @@
+name: Rutas alternativas
+on:
+  push:
+    paths: [tools/centros.json, tools/rutas.py, .github/workflows/rutas.yml]
+  workflow_dispatch:
+concurrency: {group: rutas, cancel-in-progress: true}
+permissions:
+  contents: write
+jobs:
+  rutas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python tools/rutas.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "rauladper-oss"
+          git config user.email "rauladper@users.noreply.github.com"
+          git add rutas.json tools/coords.json
+          git diff --cached --quiet || git commit -m "Rutas alternativas (automático)"
+          git pull --rebase -q || true
+          git push
