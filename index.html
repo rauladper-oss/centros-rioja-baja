@@ -249,10 +249,11 @@ CE|P|CRA Vista la Hez · Corera|Corera|C/ Mayor, 18|941438273|14`;
 const TIPO = {I:"Escuela infantil 0-3",P:"Infantil y primaria",M:"Colegio concertado o de varias etapas",S:"Instituto o FP"};
 const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const mapsR = (p, dest, nav) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(p.q) + (p.id ? "&origin_place_id=" + p.id : "") + "&destination=" + encodeURIComponent(dest) + "&travelmode=driving" + (nav ? "&dir_action=navigate" : "");
+const VERDES = ["IES Celso Díaz"]; // en verde por criterio manual, aunque pasen de 500 alumnos
 const D = RAW.trim().split("\n").map(l => {
   const [zone, t, name, loc, dir, tel, al] = l.split("|"), n = +al, park = ZP[zone], P = PARK[park];
   // criterio propio: 0-3 no salen solos · hasta 12 años o más de 500 personas, evacuación asistida · resto, autónoma
-  const sem = t === "I" ? "ROJO" : (t !== "S" || n > 500) ? "ÁMBAR" : "VERDE";
+  const sem = VERDES.includes(name) ? "VERDE" : t === "I" ? "ROJO" : (t !== "S" || n > 500) ? "ÁMBAR" : "VERDE";
   const other = Object.keys(PARK).find(k => k !== park && PARK[k].z === P.z);
   const dest = [name.replace(/ · .*/, "").replace("E.I.P.C.", "Escuela infantil").replace(" (privado)", ""), dir, loc, "La Rioja"].filter(Boolean).join(", ");
   return {id:"c-" + slug(name + " " + loc), name, t, sem, n, loc, dir, zone, muni:park, tel, group:TIPO[t],
